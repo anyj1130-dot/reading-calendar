@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>독서달력 모아 보기</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light;--ink:#2b3350;--sun:#ffd75e;--line:#cfd6e6;--soft:#59627d}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 "Gowun Dodum","Noto Sans KR",sans-serif;word-break:keep-all}
+h1,button,b{font-family:Jua,sans-serif;font-weight:400}header{background:var(--sun);padding:16px 24px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+h1{margin:0;font-size:32px;flex:1 1 260px}main{padding:16px 24px 40px;max-width:1180px;margin:auto}
+button{font-size:17px;min-height:44px;padding:4px 16px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+ul{list-style:none;margin:0;padding:0}li{display:grid;grid-template-columns:110px 150px 180px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+li b{font-size:24px}small{display:block;color:var(--soft);font-size:15px}.empty{color:var(--soft)}.bar{height:8px;border:1px solid var(--ink);border-radius:9px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:#d9534a}
+@media(max-width:800px){li{grid-template-columns:90px 1fr auto;gap:6px 12px}li>:nth-child(3),li>:nth-child(4){grid-column:1/-1}li>:nth-child(5){grid-row:1;grid-column:3}}
+</style></head><body>
+<header><h1>독서달력 모아 보기</h1><span id="n" aria-live="polite">불러오는 중</span><button id="r" type="button">새로 고침</button><button id="all" type="button">글귀 모두 복사</button></header>
+<main><ul id="l"></ul></main>
+<script src="config.js"></script>
+<script>
+{
+const IDS=['2027-02','2027-03','2027-04','2027-05','2027-06','2027-07','2027-08','2027-09','2027-10','2027-11','2027-12','2028-01','2028-02'];
+const S=['달 고름','칸 그림 정하는 중','칸 그림 그리는 중','종류 고르는 중','예시 작품 보는 중','글귀 고르는 중','큰 그림 그리는 중','다 했어요'],K={quote:'독서 명언',book:'책 속 명언',scene:'인상 깊은 장면'};
+const $=i=>document.getElementById(i),el=(t,x)=>{const e=document.createElement(t);if(x!==undefined)e.textContent=x;return e};
+const name=m=>m.slice(0,4)+'년 '+Number(m.slice(5))+'월',who=p=>[p.src&&'『'+p.src+'』',p.by].filter(Boolean).join(', ');
+const line=p=>p.text.trim()+(who(p)?'\n'+who(p):'');let data={};
+function copy(t,b){const old=b.textContent,ok=()=>{b.textContent='복사했어요';setTimeout(()=>{b.textContent=old},1500)};
+ const hand=()=>{const a=el('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();ok()};
+ navigator.clipboard?navigator.clipboard.writeText(t).then(ok,hand):hand()}
+function draw(d){data=d||{};const l=$('l');l.textContent='';let done=0;
+ IDS.forEach(m=>{const p=data[m],li=el('li'),h=el('div');h.append(el('b',Number(m.slice(5))+'월'),el('small',m.slice(0,4)+'년'));li.append(h);
+  if(!p){const e=el('span','아직 시작 전');e.className='empty';li.append(e,el('span'),el('span'),el('span'));l.append(li);return}
+  if(p.step>=7)done++;
+  const a=el('div',S[p.step]||''),bar=el('div'),i=el('i');bar.className='bar';i.style.width=Math.round(p.step/7*100)+'%';bar.append(i);a.append(bar);
+  const c=el('div',p.day?p.day+'일 '+p.dayName:'');c.append(el('small','칸 그림'));
+  const t=el('div',p.text||'');t.append(el('small',[K[p.kind],who(p),p.text&&'글자 자리 '+p.pos,p.own&&'직접 정함'].filter(Boolean).join(' | ')));
+  li.append(a,c,t);if(p.text){const b=el('button','복사');b.type='button';b.onclick=()=>copy(line(p),b);li.append(b)}else li.append(el('span'));l.append(li)});
+ $('n').textContent='시작 '+Object.keys(data).length+'명, 완성 '+done+'명'}
+const API=String(window.READING_API||'').trim();
+function load(){if(!API){draw({});$('n').textContent='config.js에 앱스크립트 주소를 넣으면 여기에 모여요.';return}
+ fetch(API+'?api=plans').then(r=>r.json()).then(r=>{if(!r.ok)throw 0;draw(r.data)}).catch(()=>{$('n').textContent='불러오지 못했어요. 새로 고침을 눌러 주세요.'})}
+$('r').onclick=load;$('all').onclick=e=>copy(IDS.filter(m=>data[m]&&data[m].text).map(m=>name(m)+'\n'+line(data[m])).join('\n\n'),e.target);
+load();setInterval(load,20000);
+}
+</script></body></html>
