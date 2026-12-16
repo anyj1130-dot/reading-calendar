@@ -70,7 +70,12 @@ footer .sp{flex:1;font-size:15px;color:var(--soft);text-align:center}
 .card small+small{color:var(--blue)}.card .say{justify-self:end;margin-top:-22px;margin-right:12px;background:#fff;z-index:1}
 .own{border:3px dashed var(--ink);border-radius:16px;padding:16px;display:grid;gap:12px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pos{display:flex;gap:10px;flex-wrap:wrap}
+.pos{display:flex;gap:10px;flex-wrap:wrap}.pos button{flex:1 1 auto;padding:8px 14px}
+@media(min-width:800px){.wide{grid-template-columns:3fr 2fr}}
+#stage{position:relative}#stage canvas{display:block;width:100%;aspect-ratio:2787/2020}
+#tb{position:absolute;border:3px solid var(--blue);border-radius:6px;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
+#tb i{position:absolute;right:-19px;bottom:-19px;width:38px;height:38px;border-radius:50%;background:var(--sun);border:3px solid var(--ink);cursor:nwse-resize;touch-action:none}
+summary{font-family:Jua,sans-serif;font-size:18px;min-height:44px;line-height:44px;cursor:pointer}details img{border:2px solid var(--line)}
 dialog{border:3px solid var(--ink);border-radius:20px;padding:22px;width:min(640px,calc(100vw - 32px));color:var(--ink)}
 dialog::backdrop{background:#2b335099}dialog div.in{display:grid;gap:14px}
 </style>
@@ -210,10 +215,10 @@ scene:['인상 깊은 장면','내가 읽은 책에서 기억나는 장면을 �
 };
 
 const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const KEY='reading-calendar-v1',NEW=()=>({m:'',day:'',dayName:'',kind:'',own:false,text:'',src:'',by:'',idea:'',pos:'아래',step:0});
+const KEY='reading-calendar-v1',NEW=()=>({m:'',day:'',dayName:'',kind:'',own:false,text:'',src:'',by:'',idea:'',box:[16,122,204,34],step:0});
 const API=String(window.READING_API||'').trim(),api=p=>fetch(p?API:API+'?api=plans',p?{method:'POST',body:JSON.stringify(p)}:{}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;return r.data});let busy=false,again=false;
 let P=NEW(),more=false,tab='',taken={},dl=null;
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')P=Object.assign(NEW(),s)}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){P=Object.assign(NEW(),s);if(!Array.isArray(P.box)||P.box.length!==4||!P.box.every(Number.isFinite))P.box=NEW().box}}catch(e){}
 if(window.claude&&claude.use)claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
 const mon=()=>MONTHS.find(x=>x[0]===P.m),num=()=>P.m.slice(0,4)+'년 '+Number(P.m.slice(5))+'월';
 const say=t=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u)};
@@ -233,18 +238,43 @@ async function sheet(big){
  c.fillStyle='#fff';c.fillRect(0,0,k.width,k.height);c.textAlign='center';c.textBaseline='middle';
  const F=n=>n+'px Jua, sans-serif';
  if(!big){dash(c,60,60,1080,690,'#b9d6ea',[26,20]);c.fillStyle='#a9b6cc';c.font=F(50);c.fillText('점선 안에 크게 하나만 그려요',600,110);c.font=F(54);c.fillText(num()+' '+P.day+'일 '+P.dayName,600,825);return k}
- const mm=2787/236,r=(x,y,w,h)=>[x*mm,y*mm,w*mm,h*mm];
+ paint(c);return k;
+}
+/* 큰 그림 밑판: 2787x2020 좌표로 그린다. 미리보기는 같은 그림을 줄여서 그린다 */
+const mm=2787/236;
+function paint(c){
+ const F=n=>n+'px Jua, sans-serif',r=(x,y,w,h)=>[x*mm,y*mm,w*mm,h*mm],Z=P.box,w=who(P);
+ c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillRect(0,0,2787,2020);
  c.fillStyle='#f1f3f8';c.fillRect(...r(0,0,236,17));c.fillStyle='#aab4c8';c.font=F(58);c.fillText(num()+' 큰 그림  |  여기는 스프링 자리예요. 중요한 것은 아래에 그려요',118*mm,10*mm);
  dash(c,...r(3,3,230,165),'#f0a9a3',[30,18]);dash(c,...r(11,20,214,140),'#b9d6ea',[26,20]);
- const Z={'위':[16,24,204,34],'아래':[16,122,204,34],'오른쪽':[158,30,62,120]}[P.pos]||[16,122,204,34];
  c.fillStyle='#eef5fb';c.fillRect(...r(...Z));
- const w=who(P),W=(Z[2]-8)*mm,H=(Z[3]-(w?12:4))*mm;let s=130,L;
- do{s-=4;c.font=F(s);L=wrap(c,P.text,W)}while((L.length*s*1.25>H||L.some(x=>c.measureText(x).width>W))&&s>40);
- const x=(Z[0]+Z[2]/2)*mm,y0=Z[1]*mm+(H-L.length*s*1.25)/2+s*.62+2*mm;
- c.fillStyle='#9fb0c9';L.forEach((t,i)=>c.fillText(t,x,y0+i*s*1.25));
- if(w){let q=56;do{q-=2;c.font=F(q)}while(c.measureText(w).width>W&&q>28);c.fillText(w,x,(Z[1]+Z[3]-5)*mm)}
- return k;
+ const W=(Z[2]-6)*mm,H=(Z[3]-4)*mm;let n=324,L,q;
+ do{n-=n>120?6:3;c.font=F(n);L=wrap(c,P.text,W);q=w?Math.max(34,Math.min(70,n*.45)):0}while((L.length*n*1.22+q*1.5>H||L.some(x=>c.measureText(x).width>W))&&n>36);
+ const x=(Z[0]+Z[2]/2)*mm,y=(Z[1]+Z[3]/2)*mm-(L.length*n*1.22+q*1.5)/2;
+ c.fillStyle='#a9b8cf';L.forEach((t,i)=>c.fillText(t,x,y+(i+.5)*n*1.22));
+ if(w){c.font=F(q);while(c.measureText(w).width>W&&q>20)c.font=F(q-=2);c.fillText(w,x,y+L.length*n*1.22+q*.9)}
 }
+/* 글자 상자 옮기기와 크기 바꾸기 (단위 mm, 안전선 안에서만) */
+const SAFE=[11,20,225,160],clampBox=b=>{const w=Math.min(214,Math.max(44,b[2])),h=Math.min(140,Math.max(16,b[3]));return [Math.min(SAFE[2]-w,Math.max(SAFE[0],b[0])),Math.min(SAFE[3]-h,Math.max(SAFE[1],b[1])),w,h].map(v=>Math.round(v*10)/10)};
+function place(){
+ const k=$('#stage canvas'),b=$('#tb');if(!k)return;const w=Math.round(k.clientWidth*Math.min(2,devicePixelRatio||1))||900;
+ if(k.width!==w){k.width=w;k.height=Math.round(w*2020/2787)}
+ const c=k.getContext('2d');c.setTransform(w/2787,0,0,w/2787,0,0);paint(c);
+ b.style.left=P.box[0]/236*100+'%';b.style.top=P.box[1]/171*100+'%';b.style.width=P.box[2]/236*100+'%';b.style.height=P.box[3]/171*100+'%';
+}
+const setBox=b=>{P.box=clampBox(b);place()};
+const grow=f=>{const [x,y,w,h]=P.box;setBox([x+w*(1-f)/2,y+h*(1-f)/2,w*f,h*f]);keep()};
+async function stage(){
+ place();const b=$('#tb');if(!b)return;let d=null;
+ b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.focus({preventScroll:true});d={x:e.clientX,y:e.clientY,o:[...P.box],size:!!e.target.closest('i'),u:236/$('#stage').clientWidth}};
+ b.onpointermove=e=>{if(!d)return;const x=(e.clientX-d.x)*d.u,y=(e.clientY-d.y)*d.u,o=d.o;
+  setBox(d.size?[o[0],o[1],Math.min(o[2]+x,SAFE[2]-o[0]),Math.min(o[3]+y,SAFE[3]-o[1])]:[o[0]+x,o[1]+y,o[2],o[3]])};
+ b.onpointerup=b.onpointercancel=()=>{if(d){d=null;keep();fresh()}};
+ b.onkeydown=e=>{const m={ArrowLeft:[-4,0],ArrowRight:[4,0],ArrowUp:[0,-4],ArrowDown:[0,4]}[e.key];if(m){e.preventDefault();setBox([P.box[0]+m[0],P.box[1]+m[1],P.box[2],P.box[3]]);keep()}else if(e.key==='+'||e.key==='=')grow(1.1);else if(e.key==='-')grow(1/1.1)};
+ try{await document.fonts.load('60px Jua','가나다 '+P.text+P.src+P.by)}catch(e){}
+ place();
+}
+const fresh=()=>{const m=$('#msg');if(m&&m.dataset.done){m.textContent='글자 자리가 바뀌었어요. 밑판을 다시 저장해요.';m.dataset.done='';$('#alt').hidden=true}};
 async function card(){
  try{await document.fonts.load('60px Jua','가나다 '+P.text+P.src+P.by+P.dayName)}catch(e){}
  const k=document.createElement('canvas'),c=k.getContext('2d');k.width=1200;k.height=900;c.textBaseline='middle';
@@ -252,17 +282,17 @@ async function card(){
  const t=(x,l,y,n,col)=>{c.fillStyle=col||'#2b3350';c.font=n+'px Jua, sans-serif';c.fillText(x,l,y,1080)};
  t(num()+' 독서달력',60,78,72);t('칸 그림',60,220,36,'#59627d');t(P.day+'일 '+P.dayName,60,278,54);t(KIND[P.kind][0],60,380,36,'#59627d');
  let n=72,L;do{n-=4;c.font=n+'px Jua, sans-serif';L=wrap(c,P.text,1080)}while((L.length*n*1.3>290||L.some(x=>c.measureText(x).width>1080))&&n>30);
- L.forEach((x,i)=>t(x,60,445+i*n*1.3,n));t(who(P),60,770,40,'#2f6fb5');t('글자 자리: '+P.pos,60,835,36,'#59627d');return k}
+ L.forEach((x,i)=>t(x,60,445+i*n*1.3,n));t(who(P),60,800,40,'#2f6fb5');return k}
 async function save(big){
  const res=big==='card',k=res?await card():await sheet(big),name=(res?'결과카드':(big?'큰그림':'칸그림')+'_밑판')+'_'+P.m+'.png';
- const b=await new Promise(r=>k.toBlob(r,'image/png')),m=$('#msg');
+ const b=await new Promise(r=>k.toBlob(r,'image/png')),m=$('#msg');if(big===true){const a=$('#alt');a.hidden=false;a.open=false;a.querySelector('img').src=k.toDataURL('image/png');m.dataset.done=1}
  try{
   if(window.claude&&claude.use){if(!dl)throw 0;await dl.save({filename:name,data:b})}
   else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
   m.textContent=res?'결과 카드를 저장했어요.':'밑판을 저장했어요. 이제 스케치북을 열어요.';
- }catch(e){m.textContent=res?'저장이 안 되면 이 화면을 캡처해요.':'저장이 안 되면 밑판 그림을 길게 눌러 저장해요.'}
+ }catch(e){m.textContent=res?'저장이 안 되면 이 화면을 캡처해요.':'저장하지 못했어요. 밑판 그림을 길게 눌러 저장해요.';if(big===true)$('#alt').open=true}
 }
-const show=big=>sheet(big).then(k=>{const i=$('#prev');if(i)i.src=k.toDataURL('image/png')});
+const show=()=>sheet(false).then(k=>{const i=$('#prev');if(i)i.src=k.toDataURL('image/png')});
 
 /* 화면 */
 const V=[
@@ -273,12 +303,15 @@ const V=[
 ()=>title(KIND[P.kind][0]+' 예시 작품','이런 그림을 그릴 수 있어요. '+KIND[P.kind][2])+`<div class="big">${ART[P.kind]}</div><p class="note"><b class="j">어떻게 그렸을까요?</b><br>${KIND[P.kind][2]}</p>`,
 pick,
 ()=>draw(true),
-()=>title('다 했어요!','다 했어요! 정말 멋져요. 그림 두 장과 결과 카드를 선생님께 보내요.')+`<div class="two"><div class="note" style="display:grid;gap:10px;font-size:20px"><h2>${num()} 그림</h2><p><b class="j">칸 그림</b><br>${esc(P.day)}일 ${esc(P.dayName)}</p><p><b class="j">큰 그림</b><br>${esc(P.text)}</p><p>${esc(who(P))}</p><button class="go" type="button" data-save="card">결과 카드 저장하기</button><p id="msg" role="status"></p></div><ol class="steps"><li>밑판 레이어를 숨기고 그림 두 장을 내보냈나요?</li><li>결과 카드도 저장해요.</li><li>그림 두 장과 결과 카드를 선생님께 보내요.</li><li>시간이 남으면 칸 그림을 하나 더 그려요.</li></ol></div>`
+()=>title('다 했어요!','다 했어요! 정말 멋져요. 그림 두 장과 결과 카드를 선생님께 보내요.')+`<div class="two"><div class="note" style="display:grid;gap:10px;font-size:20px"><h2>${num()} 그림</h2><p><b class="j">칸 그림</b><br>${esc(P.day)}일 ${esc(P.dayName)}</p><p><b class="j">큰 그림</b><br>${esc(P.text)}</p><p>${esc(who(P))}</p><button class="go" type="button" data-save="card">결과 카드 저장하기</button><p id="msg" role="status"></p></div><ol class="steps"><li>큰 그림에 글자도 직접 썼나요?</li><li>밑판 레이어를 숨기고 그림 두 장을 내보냈나요?</li><li>결과 카드도 저장해요.</li><li>그림 두 장과 결과 카드를 선생님께 보내요.</li><li>시간이 남으면 칸 그림을 하나 더 그려요.</li></ol></div>`
 ];
 function draw(big){
  const a=big?'큰 그림을 그려요':'작은 그림을 그려요';
- const st=[`<b class="j">밑판 저장하기</b>를 눌러요.`,`<b class="j">스케치북</b> 앱을 열고, 저장한 밑판으로 새 그림을 시작해요.`,`밑판 위에 새 레이어를 만들어 <b class="j">스케치, 라인, 채색</b> 순서로 그려요.`,big?`글자 자리는 비워 두어요. 글자는 나중에 캔바에서 넣어요.`:`점선 안에 크게 하나만 그려요.`,`다 그리면 <b class="j">밑판과 스케치 레이어를 숨기고</b> 이미지로 내보내요.`];
- return title(a,a+'. '+st.join(' ').replace(/<[^>]+>/g,''))+`<div class="two"><div style="display:grid;gap:14px">${big?`<h2>글자를 어디에 넣을까요?</h2><div class="pos">${['위','아래','오른쪽'].map(p=>`<button type="button" data-p="${p}" aria-pressed="${P.pos===p}">${p}</button>`).join('')}</div>`:''}<button class="go" type="button" data-save="${big?1:''}">밑판 저장하기</button><p id="msg" role="status" style="color:var(--blue)"></p><div class="sheet"><img id="prev" alt="스케치북에서 열 밑판 그림"></div></div><ol class="steps">${st.map(x=>`<li><span>${x}</span></li>`).join('')}</ol></div>`;
+ const st=[`<b class="j">밑판 저장하기</b>를 눌러요.`,`<b class="j">스케치북</b> 앱을 열고, 저장한 밑판으로 새 그림을 시작해요.`,`밑판 위에 새 레이어를 만들어 <b class="j">스케치, 라인, 채색</b> 순서로 그려요.`,big?`맨 위에 <b class="j">글자 레이어</b>를 만들어요. 밑판의 연한 글자 위에 <b class="j">내 손으로 직접</b> 써요. 책 제목과 지은이도 작게 써요.`:`점선 안에 크게 하나만 그려요.`,`다 하면 <b class="j">밑판과 스케치 레이어를 숨기고</b> 이미지로 내보내요.`];
+ const steps=`<ol class="steps">${st.map(x=>`<li><span>${x}</span></li>`).join('')}</ol>`,msg=`<p id="msg" role="status" style="color:var(--blue)"></p>`;
+ const talk=a+'. '+(big?'먼저 글자 자리를 정해요. 글자 상자를 끌어서 옮기고, 모서리 동그라미를 끌어서 크기를 바꿔요. ':'')+st.join(' ').replace(/<[^>]+>/g,'');
+ if(!big)return title(a,talk)+`<div class="two"><div style="display:grid;gap:14px"><button class="go" type="button" data-save="">밑판 저장하기</button>${msg}<div class="sheet"><img id="prev" alt="스케치북에서 열 밑판 그림"></div></div>${steps}</div>`;
+ return title(a,talk)+`<div class="two wide"><div style="display:grid;gap:12px"><p>먼저 <b class="j">글자 자리</b>를 정해요. 글자 상자를 <b class="j">끌어서 옮기고</b>, 모서리 <b class="j">동그라미를 끌어서</b> 크기를 바꿔요.</p><div id="stage" class="sheet"><canvas role="img" aria-label="큰 그림 밑판 미리보기"></canvas><div id="tb" tabindex="0" role="group" aria-label="글자 상자. 화살표로 옮기고 더하기와 빼기로 크기를 바꿔요."><i></i></div></div><div class="pos"><button type="button" data-g="1.12">글자 크게</button><button type="button" data-g=".89">글자 작게</button><button type="button" data-g="0">처음 자리로</button></div><button class="go" type="button" data-save="1">밑판 저장하기</button>${msg}<details id="alt" hidden><summary>저장이 안 됐나요?</summary><p>아래 그림을 길게 눌러 저장해요.</p><img alt="저장할 큰 그림 밑판"></details></div>${steps}</div>`;
 }
 function pick(){
  const s=P.kind==='scene',A=PICKS[P.kind],L=more||(!P.own&&P.text&&!(A.find(x=>x[1]===P.text)||[1])[0])?A:A.filter(x=>x[0]),mine=(tab||(P.own?'own':'ex'))==='own';
@@ -292,7 +325,7 @@ function render(top){
  $('#bar').innerHTML=V.map((_,i)=>`<li class="${i<=P.step?'on':''}"></li>`).join('');
  $('#back').style.visibility=P.step?'visible':'hidden';
  $('#next').textContent={0:'이 달로 시작',2:'다 그렸어요',6:'다 그렸어요',7:'새로 시작'}[P.step]||'다음';
- if(P.step===2)show(false);if(P.step===6)show(true);
+ if(P.step===2)show();if(P.step===6)stage();
  if(top){scrollTo(0,0);$('#main').focus({preventScroll:true})}
 }
 const go=n=>{tab='';window.speechSynthesis&&speechSynthesis.cancel();P.step=n;if(n>0&&P.m)send();else keep();render(true)};
@@ -311,7 +344,7 @@ $('#main').addEventListener('click',e=>{
  if(d.i){const x=PICKS[P.kind][d.i];Object.assign(P,{own:false,text:x[1],src:x[2],by:x[3],idea:x[4]});keep();press('[data-i]',b);fail('')}
  if(d.t){tab=d.t;render();if(tab==='own')$('#t').focus()}
  if('more' in d){more=true;const y=scrollY;render();scrollTo(0,y)}
- if(d.p){P.pos=d.p;keep();press('[data-p]',b);show(true)}
+ if(d.g){if(+d.g)grow(+d.g);else{setBox(NEW().box);keep()}fresh()}
  if('save' in d)save(d.save==='card'?'card':!!d.save);
 });
 $('#main').addEventListener('input',()=>{if(!$('#t'))return;const t=$('#t').value.trim(),v=q=>($(q)?$(q).value.trim():'');
@@ -324,8 +357,9 @@ $('#next').onclick=()=>{const s=P.step;
  if(s===5){if($('#t')&&!(P.own&&P.text))return fail('내가 정한 말이나 장면을 써요.');if(!P.text)return fail('예시에서 하나를 눌러요.');if(P.own&&P.kind!=='quote'&&!P.src)return fail('책 제목도 써요.')}
  if(s===7)return ask('<h2>처음부터 다시 할까요?</h2><p>이 태블릿에서 고른 것이 지워져요.</p>',[['아니요'],['새로 시작',()=>{P=NEW();keep();load();render(true)}]]);
  go(s+1)};
-$('#help').onclick=()=>ask(`<h2>그리기 도움말</h2><ol class="steps"><li><span><b class="j">레이어</b>는 투명한 종이예요. 겹쳐 두면 따로따로 고칠 수 있어요.</span></li><li><span>위에서부터 <b class="j">라인, 채색, 스케치, 밑판</b> 순서로 놓아요.</span></li><li><span><b class="j">펜</b>은 스케치할 때 연필, 라인을 그릴 때 잉크펜을 골라요.</span></li><li><span><b class="j">두께</b>는 라인보다 채색할 때 더 굵게 해요.</span></li><li><span>틀리면 <b class="j">되돌리기</b> 화살표를 눌러요.</span></li><li><span>다 그리면 밑판과 스케치 레이어를 숨기고 <b class="j">이미지로 내보내요</b>.</span></li></ol>`,[['알겠어요']]);
+$('#help').onclick=()=>ask(`<h2>그리기 도움말</h2><ol class="steps"><li><span><b class="j">레이어</b>는 투명한 종이예요. 겹쳐 두면 따로따로 고칠 수 있어요.</span></li><li><span>위에서부터 <b class="j">글자, 라인, 채색, 스케치, 밑판</b> 순서로 놓아요.</span></li><li><span><b class="j">펜</b>은 스케치할 때 연필, 라인을 그릴 때 잉크펜을 골라요.</span></li><li><span><b class="j">두께</b>는 라인보다 채색할 때 더 굵게 해요.</span></li><li><span><b class="j">글자</b>는 밑판의 연한 글자 위에 천천히 또박또박 써요. 똑같지 않고 내 글씨여도 좋아요.</span></li><li><span>틀리면 <b class="j">되돌리기</b> 화살표를 눌러요.</span></li><li><span>다 그리면 밑판과 스케치 레이어를 숨기고 <b class="j">이미지로 내보내요</b>.</span></li></ol>`,[['알겠어요']]);
 function load(){if(API)api().then(r=>{taken=r||{};if(P.step===0)render()},()=>{})}
+addEventListener('resize',()=>{if(P.step===6)place()});
 render();load();
 }
 </script>
