@@ -30,16 +30,25 @@ button.card:active,a.card:active{transform:scale(.975)}
 .grid{display:grid;gap:16px}
 
 /* 첫 화면 */
-.first header{display:block;text-align:center;padding-top:clamp(34px,8vh,84px);padding-bottom:clamp(26px,5vh,48px)}
-.first #kick{display:block;color:var(--blue);font-weight:700;font-size:18px;margin-bottom:6px}
-.first h1{font-size:clamp(31px,5vw,48px);letter-spacing:-.04em}
-.home{grid-template-columns:repeat(3,1fr);padding-bottom:34px;gap:18px}
-.home .card{min-height:clamp(270px,47vh,360px);border-radius:24px;padding:26px 26px 22px}
-.home .card:nth-child(2){top:34px}
-.home b{font-size:clamp(27px,3.5vw,36px);font-weight:800;letter-spacing:-.035em;line-height:1.2}
-.home .sub{font-size:18px;line-height:1.4;margin-top:8px}.home .mine{font-weight:700}
-.home .ico{width:clamp(104px,13vw,138px);margin:auto -4px 0 auto;padding-top:10px;display:block}.ico svg{display:block;width:100%}
-@media(max-width:700px){.home{grid-template-columns:1fr}.home .card{min-height:clamp(150px,20vh,200px);padding:24px 150px 22px 26px;justify-content:center}.home .card:nth-child(2){top:0}.home .ico{position:absolute;right:20px;bottom:18px;padding:0;margin:0}}
+.first header{display:block;text-align:center;padding-top:clamp(18px,3.6vh,40px);padding-bottom:clamp(16px,2.8vh,30px)}
+.first #kick{display:none}
+.first h1{font-size:clamp(29px,4vw,42px);letter-spacing:-.04em}
+.home{grid-template-columns:repeat(3,1fr);gap:14px}
+.home .card{min-height:136px;border-radius:20px;padding:18px 18px 16px 22px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;column-gap:8px}
+.home b{font-size:clamp(24px,2.9vw,31px);font-weight:800;letter-spacing:-.035em;line-height:1.2}
+.home .sub{font-size:17px;line-height:1.38;margin-top:5px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;align-self:start}.home .mine{font-weight:700}
+.home .ico{grid-column:2;grid-row:1/3;align-self:end;width:clamp(72px,9vw,100px)}.ico svg{display:block;width:100%}
+@media(max-width:700px){.home{grid-template-columns:1fr;gap:12px}.home .card{min-height:104px}.home .ico{width:84px;align-self:center}}
+/* 그리는 순서 */
+.how{margin-top:clamp(20px,3.4vh,32px)}.how h2{font-size:24px;font-weight:800;letter-spacing:-.03em;margin:0 0 12px 4px;line-height:1.2}
+.how ol{list-style:none;margin:0;padding:0}
+.ph{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ph>li{background:#fff;border-radius:20px;padding:14px 14px 12px}
+.ph h3{margin:0 0 8px;display:inline-block;background:var(--c);color:var(--f);border-radius:10px;font-size:19px;font-weight:800;line-height:1;padding:8px 13px}
+.st li{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:center;min-height:50px;font-size:17px;font-weight:700;line-height:1.28;letter-spacing:-.02em}
+.st svg{width:42px;height:42px;background:var(--bg);border-radius:11px;padding:8px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st .k{fill:var(--c)}
+@media(max-width:860px){.ph{grid-template-columns:1fr 1fr}}@media(max-width:430px){.ph{grid-template-columns:1fr}.ph>li{padding:16px}}
 
 /* 작은 그림 */
 .small{grid-template-columns:repeat(4,1fr);padding-bottom:40px}
@@ -152,9 +161,24 @@ const has={},shot=(n,c='pic')=>`<div class="${c}" data-img="${n}" hidden></div>`
 const fill=()=>document.querySelectorAll('[data-img]').forEach(b=>{const n=b.dataset.img,put=()=>{const i=new Image();i.src=IMG[n]||n+'.png';i.alt='';b.replaceChildren(i);b.hidden=false;const o=b.closest('.card');if(o)o.classList.add('img')};
  if(IMG[n]||has[n])return put();if(has[n]===false)return;const t=new Image();t.onload=()=>{has[n]=true;if(b.isConnected)put()};t.onerror=()=>{has[n]=false};t.src=n+'.png'});
 const act=(on,attr,back,label)=>`<div class="act">${on?'<p>내 그림으로 골랐어요</p>':''}<button type="button" class="${on?'':'go'}" ${attr}>${on?'취소하기':'내 그림으로 고르기'}</button><button type="button" data-go="${back}">${label}</button></div>`;
+/* 그리는 순서: 묶음 이름, 카드 색, [아이콘, 할 일] */
+const I={
+ pencil:'<path class="k" d="M4 20l1.2-4.6L16 4.6a1.9 1.9 0 0 1 2.7 0l.7.7a1.9 1.9 0 0 1 0 2.7L8.6 18.8z"/><path d="M14 6.6L17.4 10"/>',
+ add:'<path class="k" d="M11 4l8 4.2-8 4.2-8-4.2z"/><path d="M3 12.4l8 4.2 2.4-1.3M18.5 14v7M15 17.500h7"/>',
+ pen:'<path class="k" d="M12 3l4.600 8.400L12 18l-4.600-6.600z"/><path d="M12 3v7.500M7 21h10"/><circle cx="12" cy="11.800" r="1.100"/>',
+ eye:'<path class="k" d="M2.500 12S6 5.800 12 5.800 21.500 12 21.500 12 18 18.200 12 18.200 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.600" fill="#fff"/><path d="M4 20.500L20 3.500"/>',
+ down:'<path d="M3.500 6.500h10"/><path class="k" d="M3.500 14h10v5h-10z"/><path d="M18.500 5v13M15.500 15l3 3 3-3"/>',
+ pal:'<path class="k" d="M12 3.500a8.500 8.500 0 1 0 0 17c1.500 0 2-1 1.600-2.200-.5-1.500.4-2.600 2-2.600h2.200c1.800 0 2.700-1.400 2.700-3.400 0-4.900-3.800-8.800-8.500-8.800z"/><path d="M8 9.500h.01M12.500 7.500h.01M7.500 14h.01M16.500 10.500h.01" stroke-width="2.800"/>',
+ fill:'<path d="M12 3.800l2.500 5.200 5.700.8-4.100 4 1 5.700-5.100-2.700-5.100 2.700 1-5.700-4.100-4 5.700-.8z"/><path class="k" d="M12 3.800V16.800l-5.100 2.700 1-5.700-4.100-4 5.700-.8z"/>',
+ share:'<path d="M8.300 10.800l7.400-4M8.300 13.200l7.400 4"/><circle class="k" cx="6" cy="12" r="2.700"/><circle class="k" cx="18" cy="5.600" r="2.700"/><circle class="k" cx="18" cy="18.400" r="2.700"/>',
+ out:'<path d="M5 12v7.500h14V12"/><path class="k" d="M12 3.500l4.500 5h-2.700V15h-3.600V8.500H7.500z"/>',
+ png:'<rect class="k" x="3.500" y="5" width="17" height="14" rx="2.500"/><path d="M4 16.500l4.800-4.500 3.700 3.500 2.700-2.300 5 4"/><circle cx="15.800" cy="9.200" r="1.300" fill="#fff"/>',
+ save:'<path d="M5 14v5.500h14V14"/><path class="k" d="M12 16l-4.500-5h2.700V4h3.600v7h2.700z"/>'};
+const HOW=[['스케치',0,[['pencil','스케치하기 (연필)']]],['라인',1,[['add','레이어 추가'],['pen','라인 그리기 (펜)'],['eye','스케치 레이어 눈 끄기']]],['색칠',2,[['add','레이어 추가'],['down','라인 레이어 아래로 이동'],['pal','색깔 선택'],['fill','1~2군데만 색칠하기']]],['저장',3,[['out','공유/내보내다'],['share','공유'],['png','PNG'],['save','이미지 저장']]]];
+const how=`<section class="how"><h2>그리는 순서</h2><ol class="ph">${HOW.map((h,i)=>`<li class="c${h[1]}"><h3>${i+1} ${h[0]}</h3><ol class="st">${h[2].map(x=>`<li><svg viewBox="0 0 24 24" aria-hidden="true">${I[x[0]]}</svg>${x[1]}</li>`).join('')}</ol></li>`).join('')}</ol></section>`;
 const V={
  home(){const b=item(S.big),n=S.small.map(i=>find(i)[1]);
-  return ['우리가 그리는 독서달력',`<div class="grid home"><button type="button" class="card c1" data-go="small"><b>작은 그림</b><span class="sub${n.length?' mine':''}">${n.length?'고른 그림: '+n.join(', '):'기념일 칸에 넣을 그림 25가지'}</span><span class="ico"><svg viewBox="0 0 140 120" aria-hidden="true"><rect x="14" y="18" width="112" height="96" rx="16" fill="#fff" fill-opacity=".38"/><path d="M14 34a16 16 0 0 1 16-16h80a16 16 0 0 1 16 16v12H14z" fill="#fff"/><path d="M44 8v20M96 8v20" stroke="#1a1d2b" stroke-width="8" stroke-linecap="round"/><g fill="#fff"><rect x="28" y="58" width="22" height="18" rx="5"/><rect x="59" y="58" width="22" height="18" rx="5"/><rect x="28" y="84" width="22" height="18" rx="5"/><rect x="90" y="84" width="22" height="18" rx="5"/></g><rect x="59" y="84" width="22" height="18" rx="5" fill="#ffb834"/><rect x="90" y="58" width="22" height="18" rx="5" fill="#83c846"/></svg></span></button><button type="button" class="card c2" data-go="${b?S.big.split('-')[0]:'quote'}"><b>큰 그림</b><span class="sub${b?' mine':''}">${b?'고른 그림: '+b[1]:'독서 명언, 책 속 명대사, 명장면'}</span><span class="ico"><svg viewBox="0 0 140 120" aria-hidden="true"><path d="M26 12h88a18 18 0 0 1 18 18v46a18 18 0 0 1-18 18H70l-24 20V94H26A18 18 0 0 1 8 76V30a18 18 0 0 1 18-18z" fill="#fff"/><path d="M38 66V50c0-10 5-17 16-20v8c-5 2-7 5-7 9h8v19zM74 66V50c0-10 5-17 16-20v8c-5 2-7 5-7 9h8v19z" fill="#7326e8" transform="translate(6 4)"/></svg></span></button><a class="card c0" href="${PADLET}" target="_blank" rel="noopener"><b>그림 올리기</b><span class="sub">다 그린 그림을 패들렛에 올려요</span><span class="ico"><svg viewBox="0 0 140 120" aria-hidden="true"><rect x="10" y="30" width="96" height="78" rx="14" fill="#fff" fill-opacity=".55"/><rect x="26" y="14" width="104" height="84" rx="14" fill="#fff"/><path d="M78 80V38M59 56l19-19 19 19" fill="none" stroke="#1a1d2b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>`]},
+  return ['우리가 그리는 독서달력',`<div class="grid home"><button type="button" class="card c1" data-go="small"><b>작은 그림</b><span class="sub${n.length?' mine':''}">${n.length?'고른 그림: '+n.join(', '):'기념일 칸에 넣을 그림 25가지'}</span><span class="ico"><svg viewBox="0 0 140 120" aria-hidden="true"><rect x="14" y="18" width="112" height="96" rx="16" fill="#fff" fill-opacity=".38"/><path d="M14 34a16 16 0 0 1 16-16h80a16 16 0 0 1 16 16v12H14z" fill="#fff"/><path d="M44 8v20M96 8v20" stroke="#1a1d2b" stroke-width="8" stroke-linecap="round"/><g fill="#fff"><rect x="28" y="58" width="22" height="18" rx="5"/><rect x="59" y="58" width="22" height="18" rx="5"/><rect x="28" y="84" width="22" height="18" rx="5"/><rect x="90" y="84" width="22" height="18" rx="5"/></g><rect x="59" y="84" width="22" height="18" rx="5" fill="#ffb834"/><rect x="90" y="58" width="22" height="18" rx="5" fill="#83c846"/></svg></span></button><button type="button" class="card c2" data-go="${b?S.big.split('-')[0]:'quote'}"><b>큰 그림</b><span class="sub${b?' mine':''}">${b?'고른 그림: '+b[1]:'독서 명언, 책 속 명대사, 명장면'}</span><span class="ico"><svg viewBox="0 0 140 120" aria-hidden="true"><path d="M26 12h88a18 18 0 0 1 18 18v46a18 18 0 0 1-18 18H70l-24 20V94H26A18 18 0 0 1 8 76V30a18 18 0 0 1 18-18z" fill="#fff"/><path d="M38 66V50c0-10 5-17 16-20v8c-5 2-7 5-7 9h8v19zM74 66V50c0-10 5-17 16-20v8c-5 2-7 5-7 9h8v19z" fill="#7326e8" transform="translate(6 4)"/></svg></span></button><a class="card c0" href="${PADLET}" target="_blank" rel="noopener"><b>그림 올리기</b><span class="sub">다 그린 그림을 패들렛에 올려요</span><span class="ico"><svg viewBox="0 0 140 120" aria-hidden="true"><rect x="10" y="30" width="96" height="78" rx="14" fill="#fff" fill-opacity=".55"/><rect x="26" y="14" width="104" height="84" rx="14" fill="#fff"/><path d="M78 80V38M59 56l19-19 19 19" fill="none" stroke="#1a1d2b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>${how}`]},
  small(){return ['작은 그림을 골라요',`<div class="grid small">${SMALL.map((x,i)=>`<button type="button" class="card c${C[i]} ${S.small.includes(x[0])?'on':''}" data-go="small-${x[0]}">${OKV}<span class="lab">${lab(x)}</span><span class="name">${x[1]}</span>${num(x)}${shot(x[0])}</button>`).join('')}</div>`]},
  smallOne(id){const x=find(id);return ['작은 그림',`<div class="card one c${C[SMALL.indexOf(x)]}"><p class="lab">${lab(x)}</p><h2>${x[1]}</h2>${num(x)}${shot(id)}</div>${act(S.small.includes(id),`data-pick="${id}"`,'small','다른 그림 보기')}`]},
  big(k){return ['큰 그림을 골라요',`<div class="kinds">${Object.keys(KIND).map(n=>`<button type="button" data-go="${n}" aria-pressed="${n===k}">${KIND[n]}</button>`).join('')}</div>${shot(k,'big')}<div class="grid says">${PICKS[k].map((x,i)=>`<button type="button" class="card c${C[i]} ${S.big===k+'-'+i?'on':''}" data-go="${k}-${i}">${OKV}<span class="t">${x[1]}</span><span class="by">${who(x)}</span></button>`).join('')}</div><p class="note">여기에 없는 것을 골라도 좋아요.</p>`]},
