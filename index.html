@@ -3,161 +3,87 @@
 <head>
 <meta charset="utf-8">
 <title>우리가 그리는 독서달력</title>
-<meta name="claude:search" content="초등학생이 독서달력 그림을 구상하는 단계별 수업 도우미. 맡은 달을 고르고 기념일 칸 그림과 큰 그림을 차례로 준비한다. 독서 명언, 책 속 명언, 인상 깊은 장면 예시에서 고르거나 직접 쓰고, 스케치북 앱에서 열 밑판 이미지를 저장한다. 노란 띠와 큰 버튼, 만화풍 예시 그림이 있는 화면.">
+<meta name="claude:search" content="초등학생이 독서달력에 넣을 그림을 고르는 간단한 수업 화면. 작은 그림 25가지와 큰 그림(독서 명언, 책 속 명대사, 명장면) 예시를 글로 보고 고른 뒤 패들렛으로 이동해 올린다. 연회색 바탕에 노랑, 파랑, 보라, 초록의 둥근 카드가 엇갈려 놓인 화면이다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gowun-batang@5/700.css" media="print" onload="this.media='all'">
 <style>
-:root{color-scheme:light;--ink:#2b3350;--sun:#ffd75e;--sky:#dcf0fa;--red:#d9534a;--blue:#2f6fb5;--line:#cfd6e6;--soft:#59627d}
+:root{color-scheme:light;--ink:#1a1d2b;--soft:#5d6375;--bg:#f2f4f9;--yellow:#ffb834;--blue:#2a66f4;--purple:#7326e8;--green:#83c846;--pad:clamp(18px,4vw,44px)}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:#fff;color:var(--ink);font:18px/1.55 "Gowun Dodum","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
-h1,h2,h3,button,.j{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400}
-h1{font-size:clamp(28px,4.6vw,40px);line-height:1.15;margin:0}h2{font-size:24px;line-height:1.25;margin:0}p{margin:0}
-button{font-size:20px;min-height:52px;padding:8px 22px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation}
-button:active{transform:translateY(2px)}button.go{background:var(--ink);color:#fff}
-button.say{font-size:16px;min-height:44px;padding:4px 14px;border-width:2px;border-radius:999px}
-:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
-input,textarea{width:100%;font:20px/1.4 "Gowun Dodum",sans-serif;color:var(--ink);padding:12px 14px;border:3px solid var(--line);border-radius:12px;background:#fff}
-label{display:grid;gap:4px;font-size:18px}
-svg,img{display:block;width:100%;height:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.5 "Pretendard Variable",Pretendard,"Noto Sans KR","Noto Sans CJK KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}
+button,a{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;text-decoration:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}main:focus{outline:0}
+img{display:block;width:100%;height:100%;object-fit:contain}
+[hidden]{display:none!important}
+header{max-width:1120px;margin:0 auto;padding:24px var(--pad) 22px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+@media(max-width:500px){header{display:flex}header #back{padding:0 14px}}
+h1{grid-column:2;text-align:center;font-size:clamp(23px,3.4vw,32px);font-weight:800;line-height:1.25;letter-spacing:-.03em}
+#back{white-space:nowrap;justify-self:start;min-height:48px;padding:0 18px;border-radius:12px;background:#fff;font-weight:700}
+#kick{display:none}
+main{max-width:1120px;margin:0 auto;padding:0 var(--pad) 64px}
+.c0{--c:var(--yellow);--f:var(--ink)}.c1{--c:var(--blue);--f:#fff}.c2{--c:var(--purple);--f:#fff}.c3{--c:var(--green);--f:var(--ink)}
+.card{display:flex;flex-direction:column;position:relative;background:var(--c);color:var(--f);border-radius:18px;padding:18px 18px 16px;transition:transform .15s;overflow:hidden}
+button.card:active,a.card:active{transform:scale(.975)}
+.card.on{overflow:visible;box-shadow:0 0 0 4px var(--bg),0 0 0 8px var(--ink)}
+.ok{display:none;position:absolute;right:-8px;top:-8px;width:38px;height:38px;border-radius:50%;background:var(--ink);place-items:center}.on .ok{display:grid}.ok svg{width:22px;height:22px}
+.grid{display:grid;gap:16px}
+
+/* 첫 화면 */
+.first header{display:block;text-align:center;padding-top:clamp(34px,8vh,84px);padding-bottom:clamp(26px,5vh,48px)}
+.first #kick{display:block;color:var(--blue);font-weight:700;font-size:18px;margin-bottom:6px}
+.first h1{font-size:clamp(31px,5vw,48px);letter-spacing:-.04em}
+.home{grid-template-columns:repeat(3,1fr);padding-bottom:34px;gap:18px}
+.home .card{min-height:clamp(270px,47vh,360px);border-radius:24px;padding:26px 26px 22px}
+.home .card:nth-child(2){top:34px}
+.home b{font-size:clamp(27px,3.5vw,36px);font-weight:800;letter-spacing:-.035em;line-height:1.2}
+.home .sub{font-size:18px;line-height:1.4;margin-top:8px}.home .mine{font-weight:700}
+.home .ico{width:clamp(104px,13vw,138px);margin:auto -4px 0 auto;padding-top:10px;display:block}.ico svg{display:block;width:100%}
+@media(max-width:700px){.home{grid-template-columns:1fr}.home .card{min-height:clamp(150px,20vh,200px);padding:24px 150px 22px 26px;justify-content:center}.home .card:nth-child(2){top:0}.home .ico{position:absolute;right:20px;bottom:18px;padding:0;margin:0}}
+
+/* 작은 그림 */
+.small{grid-template-columns:repeat(4,1fr);padding-bottom:40px}
+.small .card{min-height:194px}.small .card:nth-child(even){top:38px}
+.lab{font-size:16px;line-height:1.35;font-weight:600}.lab i{font-style:normal;display:none}
+.small .name{font-size:clamp(21px,2.5vw,25px);font-weight:800;letter-spacing:-.03em;line-height:1.25;margin-top:3px}
+.num{margin-top:auto;padding-top:8px;text-align:right;font-size:clamp(25px,3.1vw,31px);font-weight:800;letter-spacing:-.045em;line-height:1.12;white-space:nowrap}.num.two{font-size:clamp(23px,2.7vw,26px)}
+.pic{width:58%;aspect-ratio:1;margin:auto -4px -2px auto}.card.img .num{display:none}.card.img .lab i{display:inline}
+@media(max-width:780px){.small{grid-template-columns:repeat(3,1fr)}.small .card:nth-child(n){top:0}.small .card:nth-child(3n+2){top:38px}}
+@media(max-width:500px){.small{grid-template-columns:repeat(2,1fr);gap:12px}.small .card:nth-child(n){top:0}.small .card:nth-child(even){top:30px}}
+
+/* 큰 그림 */
+.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#fff;border-radius:16px;padding:6px;max-width:620px;margin:0 auto 26px}
+.kinds button{min-height:54px;border-radius:11px;text-align:center;font-size:clamp(17px,2.4vw,20px);font-weight:700;color:var(--soft)}
+.kinds [aria-pressed=true]{background:var(--ink);color:#fff}
+.big{height:min(56vh,480px);margin-bottom:26px}
+.says{grid-template-columns:repeat(3,1fr);padding-bottom:34px}.says .card{min-height:204px;padding:22px 22px 18px}.says .card:nth-child(3n+2){top:34px}
+.says .t{font-size:clamp(21px,2.3vw,24px);font-weight:700;line-height:1.42;letter-spacing:-.025em}.says .by{margin-top:auto;padding-top:16px;font-size:16px;font-weight:600;line-height:1.35}
+@media(max-width:780px){.says{grid-template-columns:repeat(2,1fr)}.says .card:nth-child(n){top:0}.says .card:nth-child(even){top:34px}}
+@media(max-width:500px){.says{grid-template-columns:1fr}.says .card{min-height:0}.says .card:nth-child(n){top:0}}
+.note{text-align:center;color:var(--soft);font-size:19px;padding-top:28px}
+
+/* 하나 보기 */
+.one{border-radius:28px;padding:clamp(26px,4.6vw,52px);min-height:min(56vh,480px)}
+.one .lab{font-size:22px;font-weight:700}.one h2{font-size:clamp(42px,7.4vw,76px);font-weight:800;letter-spacing:-.045em;line-height:1.14;margin-top:8px}
+.one .num{font-size:clamp(52px,10.5vw,108px)}.one .num.two{font-size:clamp(42px,7.4vw,76px)}.one .pic{width:min(46%,42vh)}.one.img h2{max-width:60%}
+.one.img .pic{position:absolute;right:clamp(20px,4vw,44px);bottom:clamp(20px,4vw,44px);margin:0;width:min(48%,48vh)}
+.one .q{font-size:clamp(31px,4.8vw,50px);line-height:1.36;letter-spacing:-.04em;margin:0;max-width:16em;text-wrap:balance}
+.one .by{font-size:20px;font-weight:600;margin-top:14px}
+.idea{margin-top:auto;padding-top:34px;font-size:clamp(20px,2.6vw,24px);font-weight:700;line-height:1.4}.idea b{display:block;font-size:17px;font-weight:600}
+.act{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:22px}
+.act button{min-height:62px;padding:0 30px;border-radius:16px;background:#fff;font-size:20px;font-weight:700}.act .go{background:var(--ink);color:#fff}
+.act p{font-size:20px;font-weight:800;margin-right:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<style>
-#app{min-height:100%;display:grid;grid-template-rows:auto 1fr auto}
-header{background:var(--sun);padding:10px 20px;display:flex;align-items:center;gap:16px}
-header ol{flex:1;display:flex;gap:6px;list-style:none;margin:0;padding:0}
-header li{flex:1;height:12px;border-radius:9px;background:#fff;border:2px solid var(--ink)}
-header li.on{background:var(--red)}
-#mine{font-size:22px;white-space:nowrap}
-main{padding:20px;width:100%;max-width:1180px;margin:0 auto;display:grid;gap:16px;align-content:start}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-footer{position:sticky;bottom:0;z-index:5;background:#fff;border-top:3px solid var(--ink);padding:10px 20px;display:flex;align-items:center;gap:12px}
-footer .sp{flex:1;font-size:15px;color:var(--soft);text-align:center}
-.err{color:var(--red);font-size:18px;min-height:1.5em}
-</style>
-<div id="app">
-<header><span id="mine" class="j">독서달력</span><ol id="bar" aria-label="진행 정도"></ol><button class="say" id="help" type="button">그리기 도움말</button></header>
-<main id="main" tabindex="-1" style="outline:0"></main>
-<footer><button id="back" type="button">뒤로</button><span class="sp" id="sent" aria-live="polite"></span><button id="next" class="go" type="button">다음</button></footer>
-</div>
-<style>
-.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
-.months button{padding:12px 8px;min-height:96px;font-size:32px;line-height:1.1;background:#fff;position:relative}
-.months small,.days small{display:block;font:15px/1.35 "Gowun Dodum",sans-serif;color:var(--soft);margin-top:4px}
-.months button.used{background:#eef0f5;border-style:dashed}
-[aria-pressed=true]{background:var(--sun)!important;box-shadow:inset 0 0 0 3px var(--ink)}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;align-items:start}
-.days{display:grid;gap:10px}.days button{text-align:left;display:grid;grid-template-columns:64px 1fr;align-items:center;gap:8px;min-height:72px}
-.days b{font-size:30px;font-weight:400}
-.lay{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:var(--sky);border-radius:18px;padding:14px;text-align:center}
-.lay svg{background:#fff;border:3px solid var(--ink);border-radius:12px;padding:6px;max-height:190px}
-.lay span{font-size:16px;line-height:1.35;display:block;margin-top:6px}
-.steps{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:n}
-.steps li{counter-increment:n;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;font-size:19px}
-.steps li::before{content:counter(n);font:22px/40px Jua,sans-serif;text-align:center;background:var(--sun);border-radius:50%;height:40px}
-.sheet{border:3px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden}
-.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:14px}
-.kinds button{padding:0;overflow:hidden;text-align:left;display:grid;align-content:start}
-.kinds span{padding:10px 14px 12px;font-size:clamp(21px,2.6vw,26px);line-height:1.2}.kinds small{display:block;font:16px/1.4 "Gowun Dodum",sans-serif;margin-top:4px}
-.big{border:3px solid var(--ink);border-radius:14px;overflow:hidden;width:100%;max-width:calc((100vh - 330px)*1.39);min-width:min(100%,420px);margin:0 auto}
-.note{background:var(--sky);border-radius:14px;padding:12px 16px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
-.card{display:grid;grid-template-rows:1fr auto}
-.card>button:first-child{text-align:left;font-size:21px;line-height:1.35;padding:14px 16px;border-radius:14px;height:100%;display:grid;align-content:start}
-.card small{font:16px/1.4 "Gowun Dodum",sans-serif;color:var(--soft);display:block;margin-top:6px}
-.card small+small{color:var(--blue)}.card .say{justify-self:end;margin-top:-22px;margin-right:12px;background:#fff;z-index:1}
-.own{border:3px dashed var(--ink);border-radius:16px;padding:16px;display:grid;gap:12px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pos{display:flex;gap:10px;flex-wrap:wrap}.pos button{flex:1 1 auto;padding:8px 14px}
-@media(min-width:800px){.wide{grid-template-columns:3fr 2fr}}
-#stage{position:relative}#stage canvas{display:block;width:100%;aspect-ratio:2787/2020}
-#tb{position:absolute;border:3px solid var(--blue);border-radius:6px;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
-#tb i{position:absolute;right:-19px;bottom:-19px;width:38px;height:38px;border-radius:50%;background:var(--sun);border:3px solid var(--ink);cursor:nwse-resize;touch-action:none}
-summary{font-family:Jua,sans-serif;font-size:18px;min-height:44px;line-height:44px;cursor:pointer}details img{border:2px solid var(--line)}
-dialog{border:3px solid var(--ink);border-radius:20px;padding:22px;width:min(640px,calc(100vw - 32px));color:var(--ink)}
-dialog::backdrop{background:#2b335099}dialog div.in{display:grid;gap:14px}
-</style>
-<dialog id="dlg"></dialog>
-<script src="config.js"></script>
+<header><button id="back" type="button">처음으로</button><p id="kick">2027년 2월부터 2028년 2월까지</p><h1 id="t">우리가 그리는 독서달력</h1></header>
+<main id="m" tabindex="-1"></main>
 <script>
 {
-const INK='#2b3350';
-const T=(x,y,s,f,t,a)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="${a||'middle'}" font-family="Jua,sans-serif">${t}</text>`;
-const G=(b)=>`<g stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none">${b}</g>`;
-const cloud=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" stroke-width="${5/s}" fill="#fff" d="M0 40C-28 40-30 4 2 4C8-26 54-30 64-2C92-14 116 16 98 40Z"/>`;
-const ART={
-quote:`<svg viewBox="0 0 920 660" role="img" aria-label="책으로 만든 돛단배를 탄 아이가 바다를 건너는 그림">
-<rect width="920" height="660" fill="#c4e9f6"/><path d="M0 300H920V470H0Z" fill="#fde7b4"/><path d="M0 250C230 290 640 220 920 270V330H0Z" fill="#e3eed3"/>
-${G(`<circle cx="730" cy="372" r="104" fill="#ffc53d"/><path d="M730 232V196M838 270L864 244M622 270L596 244" stroke="#f39a2b" stroke-width="10"/>
-${cloud(90,90,1.25)}${cloud(650,80,.95)}
-<path d="M40 438C70 372 138 356 176 396C206 372 262 396 276 438Z" fill="#8cc98a"/><path d="M112 372L120 268H156L164 378Z" fill="#fff"/><path d="M116 320H160L158 294H118ZM113 358L162 358L161 342L114 342Z" fill="#ee6a5f" stroke="none"/><path d="M112 372L120 268H156L164 378"/><path d="M114 268H162V242H114Z" fill="#ffd75e"/><path d="M108 242L138 214L168 242Z" fill="#ee6a5f"/>`)}
-<path d="M0 430C60 412 100 446 160 430S270 412 330 430S440 448 500 430S610 412 670 430S780 448 840 430S900 420 920 426V660H0Z" fill="#62b9d6" stroke="${INK}" stroke-width="5"/>
-${G(`<path d="M470 448V128" stroke-width="13"/><path d="M470 132L536 110L470 92Z" fill="#ee6a5f"/>
-<path d="M484 154C606 180 646 296 616 412C576 396 530 396 484 408Z" fill="#fff"/><path d="M506 214H566M506 248H592M506 282H602M506 316H604M506 350H580" stroke="#a9b4cc" stroke-width="7"/>
-<path d="M352 424C344 372 360 344 392 344C424 344 440 372 432 430Z" fill="#4f7fd0"/><path d="M366 388C346 372 338 352 332 330" stroke-width="18" stroke="${INK}"/><path d="M366 388C346 372 338 352 332 330" stroke-width="10" stroke="#4f7fd0"/><circle cx="331" cy="322" r="10" fill="#ffdcc2"/>
-<circle cx="393" cy="304" r="42" fill="#ffdcc2"/><path d="M350 304C342 244 440 240 437 300C420 290 408 282 400 270C390 288 370 298 350 304Z" fill="#5b3a2a"/><path d="M376 310V314M404 310V314" stroke-width="8"/><path d="M382 328C388 334 396 334 402 328"/>
-<path d="M256 392C330 378 420 396 470 448C520 396 610 378 684 392L668 452C600 440 520 452 470 506C420 452 340 440 272 452Z" fill="#ee6a5f"/>
-<path d="M276 380C340 366 424 384 470 434C516 384 600 366 664 380L658 418C596 406 518 420 470 470C422 420 344 406 282 418Z" fill="#fff"/><path d="M470 434V470"/><path d="M312 392C360 388 404 400 438 428M628 392C580 388 536 400 502 428" stroke="#a9b4cc" stroke-width="6"/>`)}
-<path d="M0 488C60 470 100 504 160 488S270 470 330 488S440 506 500 488S610 470 670 488S780 506 840 488S900 478 920 484V660H0Z" fill="#2b7fae" stroke="${INK}" stroke-width="5"/>
-${G(`<path d="M196 150C208 136 220 138 226 150C232 138 246 136 256 150M540 60C550 48 560 50 566 60C572 50 584 48 592 60" /><path d="M752 520C780 496 816 500 834 520C816 542 780 544 752 520ZM834 520L860 504V538Z" fill="#ffd75e"/><path d="M776 516V518" stroke-width="8"/>`)}
-${T(440,562,38,'#fff','책만큼 우리를 먼 곳으로')}${T(440,606,38,'#fff','데려다주는 배는 없다')}${T(440,642,22,'#d5ecf7','에밀리 디킨슨')}</svg>`,
-book:`<svg viewBox="0 0 920 660" role="img" aria-label="해가 떠오르는 창가 책상 위에 빈 공책이 펼쳐진 그림">
-<rect width="920" height="660" fill="#f6b9a6"/><g fill="#f9cbbb"><circle cx="60" cy="90" r="9"/><circle cx="60" cy="230" r="9"/><circle cx="60" cy="370" r="9"/><circle cx="860" cy="90" r="9"/><circle cx="860" cy="230" r="9"/><circle cx="860" cy="370" r="9"/></g>
-<path d="M190 64H730V412H190Z" fill="#ffe08a"/><path d="M190 64H730V180C560 150 360 150 190 180Z" fill="#ffb37a"/><path d="M190 64H730V112C560 92 360 92 190 112Z" fill="#f58a7d"/>
-${G(`<path d="M460 180V138M350 214L322 184M570 214L598 184M300 290L262 280M620 290L658 280" stroke="#fff" stroke-width="11"/><circle cx="460" cy="316" r="100" fill="#fff3c4"/>
-<path d="M190 330C280 270 370 290 450 340C540 290 650 280 730 326V412H190Z" fill="#a9d48b"/><path d="M190 372C330 330 560 400 730 356V412H190Z" fill="#6fb06e"/>
-<path d="M262 332V306M262 306C240 306 238 270 262 262C286 270 284 306 262 306Z" fill="#4e9460"/><path d="M644 324V296M644 296C620 296 618 258 644 248C670 258 668 296 644 296Z" fill="#4e9460"/>
-<path d="M190 64H730V412H190Z" stroke-width="22" stroke="${INK}"/><path d="M460 64V412M190 236H730" stroke-width="22" stroke="${INK}"/><path d="M190 64H730V412H190ZM460 64V412M190 236H730" stroke-width="12" stroke="#fff"/>
-<path d="M112 34H808" stroke-width="18"/><path d="M112 34H808" stroke-width="8" stroke="#d99a5f"/>
-<path d="M134 40H292C290 190 240 300 168 430L126 430C134 300 130 170 134 40Z" fill="#6aa7dd"/><path d="M786 40H628C630 190 680 300 752 430L794 430C786 300 790 170 786 40Z" fill="#6aa7dd"/><path d="M186 44C186 160 170 260 148 350M240 44C236 130 214 210 190 280M734 44C734 160 750 260 772 350M680 44C684 130 706 210 730 280" stroke="#3f7cb8"/>
-<path d="M0 446H920V660H0Z" fill="#c98b5b"/><path d="M0 560H150M690 620H920M760 520H920M40 620H170" stroke="#a96d42"/>
-<path d="M176 474C270 448 380 452 450 486C520 452 630 448 724 474L744 632C640 604 530 606 450 642C370 606 260 604 156 632Z" fill="#3f7cb8"/>
-<path d="M194 466C280 442 382 446 450 480C518 446 620 442 706 466L722 612C630 590 524 592 450 626C376 592 270 590 178 612Z" fill="#fff"/><path d="M450 480V626"/><path d="M486 512C550 490 620 488 690 500M488 544C550 522 620 520 694 532M490 576C552 554 624 552 698 564" stroke="#d3daea" stroke-width="4"/>
-<path d="M566 600L704 468L724 488L588 620L558 628Z" fill="#ffd04f"/><path d="M704 468L718 455C728 448 744 462 738 474L724 488Z" fill="#ee6a5f"/><path d="M566 600L588 620L558 628Z" fill="#ffe9cf"/>
-<path d="M792 482H886V552C886 596 792 596 792 552Z" fill="#fff"/><path d="M886 500C920 496 918 552 884 548"/><path d="M838 482C836 440 838 420 842 396" stroke="#4e9460" stroke-width="9"/><g fill="#fff"><circle cx="842" cy="360" r="17"/><circle cx="866" cy="380" r="17"/><circle cx="857" cy="408" r="17"/><circle cx="827" cy="408" r="17"/><circle cx="818" cy="380" r="17"/></g><circle cx="842" cy="387" r="15" fill="#ffc53d"/>`)}
-<g transform="rotate(3 320 530)">${T(318,516,27,INK,'내일은 아직')}${T(318,550,27,INK,'아무 실수도 하지 않은')}${T(318,584,27,INK,'새날이야')}</g></svg>`,
-scene:`<svg viewBox="0 0 920 660" role="img" aria-label="나무 아래에서 자는 토끼 옆을 거북이가 지나가는 그림">
-<rect width="920" height="660" fill="#bfe5f7"/>
-${G(`<circle cx="116" cy="216" r="50" fill="#ffc53d"/>${cloud(200,190,.9)}${cloud(420,130,.7)}
-<path d="M0 390C140 290 300 320 420 370C560 300 760 290 920 350V660H0Z" fill="#b9dd95"/>
-<path d="M0 452C220 388 620 392 920 442V660H0Z" fill="#7fbd6b"/>
-<path d="M0 566C220 486 560 560 920 516V606C600 652 260 570 0 660Z" fill="#f3d9a0"/>
-<path d="M874 536V392" stroke-width="9"/><path d="M872 396L812 416L872 440Z" fill="#ee6a5f"/>
-<path d="M724 486C742 400 736 330 716 262L802 262C786 340 790 410 826 486Z" fill="#a8703f"/><path d="M760 330C764 370 762 410 756 440" stroke="#7d4f2a"/>
-<path d="M590 250C540 236 548 150 610 152C612 84 706 60 744 104C790 58 880 88 876 156C930 176 918 262 858 262C826 304 762 300 740 272C700 304 620 300 590 250Z" fill="#4f9f5a"/><path d="M640 190C652 176 672 176 682 188M770 160C784 146 804 148 812 162M716 232C730 220 748 222 756 234" stroke="#2f7440"/>
-<path d="M556 494C548 430 606 404 656 426C700 446 712 494 700 506H560Z" fill="#fff"/><path d="M572 500C560 480 590 470 610 484L612 506H574Z" fill="#fff"/>
-<circle cx="694" cy="424" r="46" fill="#fff"/><path d="M706 382C716 330 752 322 758 344C762 366 738 392 722 398Z" fill="#fff"/><path d="M682 380C670 326 636 316 630 338C626 362 652 390 668 396Z" fill="#fff"/><path d="M722 372C728 356 738 346 744 348M668 370C660 354 650 342 644 344" stroke="#f59aa0" stroke-width="7"/>
-<path d="M668 422C674 430 684 430 690 422M704 422C710 430 720 430 726 422"/><path d="M692 438L702 438L697 444Z" fill="#f59aa0"/><path d="M690 452C696 458 704 456 706 450"/><path d="M640 470C660 482 684 480 696 470" />
-<path d="M214 562V598C214 610 248 610 248 598V562M338 562V598C338 610 372 610 372 598V562" fill="#8fcf74"/><path d="M180 548C164 552 160 562 166 566C180 566 190 560 196 554Z" fill="#8fcf74"/>
-<path d="M392 548C392 510 404 486 436 480C476 476 486 520 456 534C434 542 424 552 416 566Z" fill="#8fcf74"/><path d="M448 500V504" stroke-width="9"/><path d="M454 518C462 520 468 516 470 512"/>
-<path d="M184 556C188 440 392 436 408 556Z" fill="#c98745"/><path d="M176 554C250 576 350 576 416 554C418 572 400 580 380 580H210C190 580 174 572 176 554Z" fill="#f3cf8a"/><path d="M262 486L300 474L338 488L330 528H270ZM262 486L226 498M338 488L374 504M270 528L254 560M330 528L346 560M300 474V468" stroke="#7d4f2a"/>
-<path d="M488 470L500 464M492 492H508" stroke="#fff" stroke-width="6"/><path d="M130 560C120 552 108 554 102 564M120 586C108 580 96 584 92 592" stroke="#c9a766"/>
-<path d="M40 500V478M40 478C28 478 28 462 40 462C52 462 52 478 40 478ZM520 606V586" /><circle cx="520" cy="580" r="9" fill="#fff"/><circle cx="40" cy="470" r="9" fill="#ee6a5f"/>`)}
-${T(600,404,30,INK,'쿨')}${T(572,370,38,INK,'쿨')}${T(536,326,48,INK,'쿨')}
-${T(300,66,42,INK,'잠든 토끼 옆을 거북이가 지나가요')}${T(300,104,25,'#3f5f86','『토끼와 거북이』, 이솝')}</svg>`};
-const SPROUT='M60 128C60 100 60 90 60 72M60 92C30 94 20 74 22 54C46 50 60 66 60 92M60 76C62 48 80 34 102 38C102 62 86 78 60 76M28 128H92L84 166H36Z';
-const LAY={
-sketch:`<svg viewBox="0 0 120 180" aria-hidden="true"><g fill="none" stroke="#9aa7c4" stroke-width="2" stroke-linecap="round"><path d="${SPROUT}"/><path transform="translate(2 -2) rotate(1.5 60 90)" d="${SPROUT}"/><path d="M14 46C10 70 30 100 62 94M108 30C112 62 90 84 58 80M22 124L98 132"/></g></svg>`,
-line:`<svg viewBox="0 0 120 180" aria-hidden="true"><path d="${SPROUT}" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`,
-color:`<svg viewBox="0 0 120 180" aria-hidden="true"><path d="M60 92C30 94 20 74 22 54C46 50 60 66 60 92ZM60 76C62 48 80 34 102 38C102 62 86 78 60 76Z" fill="#7fc46c"/><path d="M28 128H92L84 166H36Z" fill="#ee8a5f"/><path d="${SPROUT}" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`};
-
-const MONTHS=[
-['2027-02','2월','2027',[['7','설날','떡국 한 그릇이나 복주머니']]],
-['2027-03','3월','2027',[['1','삼일절','펄럭이는 태극기'],['15','3·15의거 기념일','하얀 국화 한 송이']]],
-['2027-04','4월','2027',[['5','식목일','화분에 심은 새싹'],['12','도서관의 날','책이 꽂힌 책꽂이'],['23','세계 책의 날','장미 한 송이와 책'],['21','과학의 날','날아가는 로켓'],['20','장애인의 날','손을 잡은 두 친구'],['11','임시정부 수립기념일','태극기'],['19','4·19혁명 기념일','하얀 국화']]],
-['2027-05','5월','2027',[['5','어린이날','풍선이나 바람개비'],['8','어버이날','카네이션'],['15','스승의 날','편지와 꽃'],['19','발명의 날','반짝이는 전구'],['13','부처님오신날','동그란 연등'],['1','노동절','안전모와 장갑'],['18','5·18민주화운동 기념일','하얀 꽃']]],
-['2027-06','6월','2027',[['5','환경의 날','웃는 지구'],['6','현충일','무궁화'],['25','6·25전쟁일','평화의 비둘기'],['10','6·10민주항쟁 기념일','활짝 핀 꽃']]],
-['2027-07','7월','2027',[['17','제헌절','무궁화와 법전']]],
-['2027-08','8월','2027',[['15','광복절','태극기와 무궁화']]],
-['2027-09','9월','2027',[['15','추석','보름달과 송편']]],
-['2027-10','10월','2027',[['9','한글날','ㄱ, ㄴ, ㄷ 글자'],['3','개천절','단군 이야기 속 곰'],['25','독도의 날','독도와 갈매기'],['1','국군의 날','하늘을 나는 비행기'],['16','부마민주항쟁 기념일','환한 촛불']]],
-['2027-11','11월','2027',[['9','소방의 날','빨간 소방차'],['11','농업인의 날','벼 이삭이나 가래떡'],['22','김치의 날','배추와 고추']]],
-['2027-12','12월','2027',[['25','성탄절','크리스마스트리']]],
-['2028-01','1월','2028',[['1','새해 첫날','떠오르는 해'],['27','설날','하늘을 나는 연']]],
-['2028-02','2월','2028',[['29','4년에 한 번 오는 날','폴짝 뛰는 개구리']]]
-];
+const PADLET='https://padlet.com/anyj1130/2026-s026kbgagacg5eag6vim';
+const SMALL=[['01','까치',[['2월 7일','설날'],['2028년 1월 27일','설날']]],['02','만세',[['3월 1일','삼일절']]],['03','화분에 심은 새싹',[['4월 5일','식목일']]],['04','책',[['4월 12일','도서관의 날'],['4월 23일','세계 책의 날']]],['05','맞잡은 두 손',[['4월 20일','장애인의 날']]],['06','로봇',[['4월 21일','과학의 날']]],['07','노란 안전모',[['5월 1일','노동절']]],['08','남자아이와 여자아이',[['5월 5일','어린이날']]],['09','카네이션',[['5월 8일','어버이날']]],['10','부처님 머리',[['5월 13일','부처님오신날']]],['11','선생님',[['5월 15일','스승의 날']]],['12','웃는 지구',[['6월 5일','환경의 날']]],['13','무궁화',[['6월 6일','현충일']]],['14','두꺼운 법전',[['7월 17일','제헌절']]],['15','태극기',[['8월 15일','광복절']]],['16','보름달',[['9월 15일','추석']]],['17','군인',[['10월 1일','국군의 날']]],['18','곰과 단군',[['10월 3일','개천절']]],['19','세종대왕과 ㄱㄴㄷ',[['10월 9일','한글날']]],['20','독도',[['10월 25일','독도의 날']]],['21','소방차',[['11월 9일','소방의 날']]],['22','벼 이삭',[['11월 11일','농업인의 날']]],['23','배추김치',[['11월 22일','김치의 날']]],['24','산타',[['12월 25일','성탄절']]],['25','떠오르는 해',[['2028년 1월 1일','새해 첫날']]]];
+const KIND={quote:'독서 명언',book:'책 속 명대사',scene:'명장면'};
 const PICKS={
 quote:[
 [1,'하루라도 책을 읽지 않으면 입안에 가시가 돋는다','','안중근','입에서 자란 선인장'],
@@ -208,159 +134,41 @@ scene:[
 [0,'피터 팬과 아이들이 밤하늘을 날아요','피터 팬','제임스 매슈 배리','영화 속 모습 말고, 내가 상상한 모습으로'],
 [0,'걸리버가 작은 사람들의 나라 바닷가에 묶여 있어요','걸리버 여행기','조너선 스위프트','커다란 사람과 작은 사람들']]
 };
-const KIND={
-quote:['독서 명언','책과 독서에 대한 멋진 말을 그려요','책으로 배를 만들었어요. 돛은 책장, 배는 펼친 책이에요. 글자는 바다에 넣었어요.'],
-book:['책 속 명언','책에 나오는 마음에 남는 말을 그려요','‘새날’이라는 말에서 떠오르는 해를 생각했어요. 아직 실수가 없으니까 공책도 비어 있어요.'],
-scene:['인상 깊은 장면','내가 읽은 책에서 기억나는 장면을 그려요','주인공 둘을 크게 그렸어요. 글자는 하늘의 빈 곳에 넣었어요.']
+
+const $=i=>document.getElementById(i),KEY='reading-calendar-v3';
+let S={small:[],big:''};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.small))S={small:v.small.filter(x=>SMALL.some(y=>y[0]===x)),big:String(v.big||'')}}catch(e){}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const go=h=>{location.hash=h},find=id=>SMALL.find(x=>x[0]===id),item=h=>{const a=String(h).split('-');return PICKS[a[0]]&&PICKS[a[0]][a[1]]};
+const who=x=>[x[2]&&'『'+x[2]+'』',x[3]].filter(Boolean).join(', ');
+const C=[0,1,2,3,2,3,0,1,0,1,2,3,2,3,0,1,0,1,2,3,2,3,0,1,0],OKV=`<span class="ok"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M5 11.5L9.5 16L17.5 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+const md=d=>d[0].replace(/^\d{4}년 /,''),num=x=>`<span class="num${x[2][1]?' two':''}">${x[2].map(md).join('<br>')}</span>`;
+/* 날짜는 크게 보이다가, 그림이 들어오면 작은 글씨로 옮겨 간다 */
+const lab=x=>{const f=x[2].map(d=>d[1]);return f[1]&&f[0]!==f[1]?x[2].map(d=>`<i>${md(d)} </i>${d[1]}`).join('<br>'):`<i>${x[2].map(md).join(', ')} </i>${f[0]}`};
+/* 선생님이 넣은 그림 파일(01.png ~ 25.png, quote.png, book.png, scene.png)이 있을 때만 그림 자리가 생긴다 */
+const has={},shot=(n,c='pic')=>`<div class="${c}" data-img="${n}" hidden></div>`;
+const fill=()=>document.querySelectorAll('[data-img]').forEach(b=>{const n=b.dataset.img,put=()=>{const i=new Image();i.src=n+'.png';i.alt='';b.replaceChildren(i);b.hidden=false;const o=b.closest('.card');if(o)o.classList.add('img')};
+ if(has[n])return put();if(has[n]===false)return;const t=new Image();t.onload=()=>{has[n]=true;if(b.isConnected)put()};t.onerror=()=>{has[n]=false};t.src=n+'.png'});
+const act=(on,attr,back,label)=>`<div class="act">${on?'<p>내 그림으로 골랐어요</p>':''}<button type="button" class="${on?'':'go'}" ${attr}>${on?'취소하기':'내 그림으로 고르기'}</button><button type="button" data-go="${back}">${label}</button></div>`;
+const V={
+ home(){const b=item(S.big),n=S.small.map(i=>find(i)[1]);
+  return ['우리가 그리는 독서달력',`<div class="grid home"><button type="button" class="card c1" data-go="small"><b>작은 그림</b><span class="sub${n.length?' mine':''}">${n.length?'고른 그림: '+n.join(', '):'기념일 칸에 넣을 그림 25가지'}</span><span class="ico"><svg viewBox="0 0 140 120" aria-hidden="true"><rect x="14" y="18" width="112" height="96" rx="16" fill="#fff" fill-opacity=".38"/><path d="M14 34a16 16 0 0 1 16-16h80a16 16 0 0 1 16 16v12H14z" fill="#fff"/><path d="M44 8v20M96 8v20" stroke="#1a1d2b" stroke-width="8" stroke-linecap="round"/><g fill="#fff"><rect x="28" y="58" width="22" height="18" rx="5"/><rect x="59" y="58" width="22" height="18" rx="5"/><rect x="28" y="84" width="22" height="18" rx="5"/><rect x="90" y="84" width="22" height="18" rx="5"/></g><rect x="59" y="84" width="22" height="18" rx="5" fill="#ffb834"/><rect x="90" y="58" width="22" height="18" rx="5" fill="#83c846"/></svg></span></button><button type="button" class="card c2" data-go="${b?S.big.split('-')[0]:'quote'}"><b>큰 그림</b><span class="sub${b?' mine':''}">${b?'고른 그림: '+b[1]:'독서 명언, 책 속 명대사, 명장면'}</span><span class="ico"><svg viewBox="0 0 140 120" aria-hidden="true"><path d="M26 12h88a18 18 0 0 1 18 18v46a18 18 0 0 1-18 18H70l-24 20V94H26A18 18 0 0 1 8 76V30a18 18 0 0 1 18-18z" fill="#fff"/><path d="M38 66V50c0-10 5-17 16-20v8c-5 2-7 5-7 9h8v19zM74 66V50c0-10 5-17 16-20v8c-5 2-7 5-7 9h8v19z" fill="#7326e8" transform="translate(6 4)"/></svg></span></button><a class="card c0" href="${PADLET}" target="_blank" rel="noopener"><b>그림 올리기</b><span class="sub">다 그린 그림을 패들렛에 올려요</span><span class="ico"><svg viewBox="0 0 140 120" aria-hidden="true"><rect x="10" y="30" width="96" height="78" rx="14" fill="#fff" fill-opacity=".55"/><rect x="26" y="14" width="104" height="84" rx="14" fill="#fff"/><path d="M78 80V38M59 56l19-19 19 19" fill="none" stroke="#1a1d2b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>`]},
+ small(){return ['작은 그림을 골라요',`<div class="grid small">${SMALL.map((x,i)=>`<button type="button" class="card c${C[i]} ${S.small.includes(x[0])?'on':''}" data-go="small-${x[0]}">${OKV}<span class="lab">${lab(x)}</span><span class="name">${x[1]}</span>${num(x)}${shot(x[0])}</button>`).join('')}</div>`]},
+ smallOne(id){const x=find(id);return ['작은 그림',`<div class="card one c${C[SMALL.indexOf(x)]}"><p class="lab">${lab(x)}</p><h2>${x[1]}</h2>${num(x)}${shot(id)}</div>${act(S.small.includes(id),`data-pick="${id}"`,'small','다른 그림 보기')}`]},
+ big(k){return ['큰 그림을 골라요',`<div class="kinds">${Object.keys(KIND).map(n=>`<button type="button" data-go="${n}" aria-pressed="${n===k}">${KIND[n]}</button>`).join('')}</div>${shot(k,'big')}<div class="grid says">${PICKS[k].map((x,i)=>`<button type="button" class="card c${C[i]} ${S.big===k+'-'+i?'on':''}" data-go="${k}-${i}">${OKV}<span class="t">${x[1]}</span><span class="by">${who(x)}</span></button>`).join('')}</div><p class="note">여기에 없는 것을 골라도 좋아요.</p>`]},
+ bigOne(k,i){const x=PICKS[k][i],h=k+'-'+i;return [KIND[k],`<div class="card one c${C[i]}"><h2 class="q">${x[1]}</h2><p class="by">${who(x)}</p><p class="idea"><b>그림 아이디어</b>${x[4]}</p></div>${act(S.big===h,`data-big="${h}"`,k,'다른 예시 보기')}`]}
 };
-
-const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const KEY='reading-calendar-v1',NEW=()=>({m:'',day:'',dayName:'',kind:'',own:false,text:'',src:'',by:'',idea:'',box:[16,122,204,34],step:0});
-const API=String(window.READING_API||'').trim(),api=p=>fetch(p?API:API+'?api=plans',p?{method:'POST',body:JSON.stringify(p)}:{}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;return r.data});let busy=false,again=false;
-let P=NEW(),more=false,tab='',taken={},dl=null;
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){P=Object.assign(NEW(),s);if(!Array.isArray(P.box)||P.box.length!==4||!P.box.every(Number.isFinite))P.box=NEW().box}}catch(e){}
-if(window.claude&&claude.use)claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
-const mon=()=>MONTHS.find(x=>x[0]===P.m),num=()=>P.m.slice(0,4)+'년 '+Number(P.m.slice(5))+'월';
-const say=t=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u)};
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
-const send=()=>{keep();if(!API||!P.m)return;if(busy){again=true;return}busy=true;const t=$('#sent');t.textContent='선생님께 보내는 중';
- api(P).then(()=>{t.textContent='선생님께 보냈어요'},()=>{t.textContent='보내지 못했어요. 그래도 계속해도 돼요'}).then(()=>{busy=false;if(again){again=false;send()}})};
-const title=(t,talk)=>`<div class="top"><h1>${t}</h1><button class="say" type="button" data-say="${esc(talk||t)}">읽어 주기</button></div>`;
-const fail=t=>{const e=$('.err');if(e){e.textContent=t;e.scrollIntoView({block:'center'})}};
-const who=o=>[o.src&&'『'+o.src+'』',o.by].filter(Boolean).join(', ');
-
-/* 밑판 그리기 */
-const wrap=(c,t,w)=>{const L=[];let l='';for(const a of t.split(/\s+/)){const n=l?l+' '+a:a;if(c.measureText(n).width>w&&l){L.push(l);l=a}else l=n}L.push(l);return L};
-const dash=(c,x,y,w,h,col,d)=>{c.save();c.strokeStyle=col;c.lineWidth=5;c.setLineDash(d);c.strokeRect(x,y,w,h);c.restore()};
-async function sheet(big){
- try{await document.fonts.load('60px Jua','가나다 '+P.text+P.src+P.by+P.dayName)}catch(e){}
- const k=document.createElement('canvas'),c=k.getContext('2d');k.width=big?2787:1200;k.height=big?2020:900;
- c.fillStyle='#fff';c.fillRect(0,0,k.width,k.height);c.textAlign='center';c.textBaseline='middle';
- const F=n=>n+'px Jua, sans-serif';
- if(!big){dash(c,60,60,1080,690,'#b9d6ea',[26,20]);c.fillStyle='#a9b6cc';c.font=F(50);c.fillText('점선 안에 크게 하나만 그려요',600,110);c.font=F(54);c.fillText(num()+' '+P.day+'일 '+P.dayName,600,825);return k}
- paint(c);return k;
-}
-/* 큰 그림 밑판: 2787x2020 좌표로 그린다. 미리보기는 같은 그림을 줄여서 그린다 */
-const mm=2787/236;
-function paint(c){
- const F=n=>n+'px Jua, sans-serif',r=(x,y,w,h)=>[x*mm,y*mm,w*mm,h*mm],Z=P.box,w=who(P);
- c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillRect(0,0,2787,2020);
- c.fillStyle='#f1f3f8';c.fillRect(...r(0,0,236,17));c.fillStyle='#aab4c8';c.font=F(58);c.fillText(num()+' 큰 그림  |  여기는 스프링 자리예요. 중요한 것은 아래에 그려요',118*mm,10*mm);
- dash(c,...r(3,3,230,165),'#f0a9a3',[30,18]);dash(c,...r(11,20,214,140),'#b9d6ea',[26,20]);
- c.fillStyle='#eef5fb';c.fillRect(...r(...Z));
- const W=(Z[2]-6)*mm,H=(Z[3]-4)*mm;let n=324,L,q;
- do{n-=n>120?6:3;c.font=F(n);L=wrap(c,P.text,W);q=w?Math.max(34,Math.min(70,n*.45)):0}while((L.length*n*1.22+q*1.5>H||L.some(x=>c.measureText(x).width>W))&&n>36);
- const x=(Z[0]+Z[2]/2)*mm,y=(Z[1]+Z[3]/2)*mm-(L.length*n*1.22+q*1.5)/2;
- c.fillStyle='#a9b8cf';L.forEach((t,i)=>c.fillText(t,x,y+(i+.5)*n*1.22));
- if(w){c.font=F(q);while(c.measureText(w).width>W&&q>20)c.font=F(q-=2);c.fillText(w,x,y+L.length*n*1.22+q*.9)}
-}
-/* 글자 상자 옮기기와 크기 바꾸기 (단위 mm, 안전선 안에서만) */
-const SAFE=[11,20,225,160],clampBox=b=>{const w=Math.min(214,Math.max(44,b[2])),h=Math.min(140,Math.max(16,b[3]));return [Math.min(SAFE[2]-w,Math.max(SAFE[0],b[0])),Math.min(SAFE[3]-h,Math.max(SAFE[1],b[1])),w,h].map(v=>Math.round(v*10)/10)};
-function place(){
- const k=$('#stage canvas'),b=$('#tb');if(!k)return;const w=Math.round(k.clientWidth*Math.min(2,devicePixelRatio||1))||900;
- if(k.width!==w){k.width=w;k.height=Math.round(w*2020/2787)}
- const c=k.getContext('2d');c.setTransform(w/2787,0,0,w/2787,0,0);paint(c);
- b.style.left=P.box[0]/236*100+'%';b.style.top=P.box[1]/171*100+'%';b.style.width=P.box[2]/236*100+'%';b.style.height=P.box[3]/171*100+'%';
-}
-const setBox=b=>{P.box=clampBox(b);place()};
-const grow=f=>{const [x,y,w,h]=P.box;setBox([x+w*(1-f)/2,y+h*(1-f)/2,w*f,h*f]);keep()};
-async function stage(){
- place();const b=$('#tb');if(!b)return;let d=null;
- b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.focus({preventScroll:true});d={x:e.clientX,y:e.clientY,o:[...P.box],size:!!e.target.closest('i'),u:236/$('#stage').clientWidth}};
- b.onpointermove=e=>{if(!d)return;const x=(e.clientX-d.x)*d.u,y=(e.clientY-d.y)*d.u,o=d.o;
-  setBox(d.size?[o[0],o[1],Math.min(o[2]+x,SAFE[2]-o[0]),Math.min(o[3]+y,SAFE[3]-o[1])]:[o[0]+x,o[1]+y,o[2],o[3]])};
- b.onpointerup=b.onpointercancel=()=>{if(d){d=null;keep();fresh()}};
- b.onkeydown=e=>{const m={ArrowLeft:[-4,0],ArrowRight:[4,0],ArrowUp:[0,-4],ArrowDown:[0,4]}[e.key];if(m){e.preventDefault();setBox([P.box[0]+m[0],P.box[1]+m[1],P.box[2],P.box[3]]);keep()}else if(e.key==='+'||e.key==='=')grow(1.1);else if(e.key==='-')grow(1/1.1)};
- try{await document.fonts.load('60px Jua','가나다 '+P.text+P.src+P.by)}catch(e){}
- place();
-}
-const fresh=()=>{const m=$('#msg');if(m&&m.dataset.done){m.textContent='글자 자리가 바뀌었어요. 밑판을 다시 저장해요.';m.dataset.done='';$('#alt').hidden=true}};
-async function card(){
- try{await document.fonts.load('60px Jua','가나다 '+P.text+P.src+P.by+P.dayName)}catch(e){}
- const k=document.createElement('canvas'),c=k.getContext('2d');k.width=1200;k.height=900;c.textBaseline='middle';
- c.fillStyle='#fff';c.fillRect(0,0,1200,900);c.fillStyle='#ffd75e';c.fillRect(0,0,1200,150);
- const t=(x,l,y,n,col)=>{c.fillStyle=col||'#2b3350';c.font=n+'px Jua, sans-serif';c.fillText(x,l,y,1080)};
- t(num()+' 독서달력',60,78,72);t('칸 그림',60,220,36,'#59627d');t(P.day+'일 '+P.dayName,60,278,54);t(KIND[P.kind][0],60,380,36,'#59627d');
- let n=72,L;do{n-=4;c.font=n+'px Jua, sans-serif';L=wrap(c,P.text,1080)}while((L.length*n*1.3>290||L.some(x=>c.measureText(x).width>1080))&&n>30);
- L.forEach((x,i)=>t(x,60,445+i*n*1.3,n));t(who(P),60,800,40,'#2f6fb5');return k}
-async function save(big){
- const res=big==='card',k=res?await card():await sheet(big),name=(res?'결과카드':(big?'큰그림':'칸그림')+'_밑판')+'_'+P.m+'.png';
- const b=await new Promise(r=>k.toBlob(r,'image/png')),m=$('#msg');if(big===true){const a=$('#alt');a.hidden=false;a.open=false;a.querySelector('img').src=k.toDataURL('image/png');m.dataset.done=1}
- try{
-  if(window.claude&&claude.use){if(!dl)throw 0;await dl.save({filename:name,data:b})}
-  else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
-  m.textContent=res?'결과 카드를 저장했어요.':'밑판을 저장했어요. 이제 스케치북을 열어요.';
- }catch(e){m.textContent=res?'저장이 안 되면 이 화면을 캡처해요.':'저장하지 못했어요. 밑판 그림을 길게 눌러 저장해요.';if(big===true)$('#alt').open=true}
-}
-const show=()=>sheet(false).then(k=>{const i=$('#prev');if(i)i.src=k.toDataURL('image/png')});
-
-/* 화면 */
-const V=[
-()=>title('어느 달을 맡았나요?','어느 달을 맡았나요? 내가 맡은 달을 눌러요.')+`<div class="months">${MONTHS.map(x=>`<button type="button" data-m="${x[0]}" aria-pressed="${P.m===x[0]}" class="${taken[x[0]]&&P.m!==x[0]?'used':''}">${x[1]}<small>${x[2]}년${taken[x[0]]&&P.m!==x[0]?'<br>고른 친구 있음':''}</small></button>`).join('')}</div><p class="err" role="alert"></p>`,
-()=>title('달력 칸에 넣을 작은 그림','달력 칸에 넣을 작은 그림을 먼저 그려요. 날을 하나 고르고, 그리는 순서를 살펴봐요.')+`<div class="two"><div class="days"><h2>어떤 날을 그릴까요?</h2>${[...mon()[3]].sort((a,b)=>a[0]-b[0]).map(d=>`<button type="button" data-d="${d[0]}" aria-pressed="${P.day===d[0]}"><b>${d[0]}일</b><span>${d[1]}<small>${d[2]}</small></span></button>`).join('')}</div><div style="display:grid;gap:12px"><h2>이 순서로 그려요</h2><div class="lay"><div>${LAY.sketch}<span><b class="j">스케치</b><br>연하게 모양 잡기</span></div><div>${LAY.line}<span><b class="j">라인</b><br>새 레이어에 또렷하게</span></div><div>${LAY.color}<span><b class="j">채색</b><br>라인 아래 레이어에 색칠</span></div></div><p class="note">칸이 아주 작아요. <b class="j">한 가지를 크게</b> 그리면 달력에서 잘 보여요.</p></div></div><p class="err" role="alert"></p>`,
-()=>draw(false),
-()=>title('큰 그림은 무엇을 그릴까요?','큰 그림은 무엇을 그릴까요? 세 가지 중에서 하나를 골라요.')+`<div class="kinds">${Object.keys(KIND).map(k=>`<button type="button" data-k="${k}" aria-pressed="${P.kind===k}">${ART[k]}<span>${KIND[k][0]}<small>${KIND[k][1]}</small></span></button>`).join('')}</div><p class="err" role="alert"></p>`,
-()=>title(KIND[P.kind][0]+' 예시 작품','이런 그림을 그릴 수 있어요. '+KIND[P.kind][2])+`<div class="big">${ART[P.kind]}</div><p class="note"><b class="j">어떻게 그렸을까요?</b><br>${KIND[P.kind][2]}</p>`,
-pick,
-()=>draw(true),
-()=>title('다 했어요!','다 했어요! 정말 멋져요. 그림 두 장과 결과 카드를 선생님께 보내요.')+`<div class="two"><div class="note" style="display:grid;gap:10px;font-size:20px"><h2>${num()} 그림</h2><p><b class="j">칸 그림</b><br>${esc(P.day)}일 ${esc(P.dayName)}</p><p><b class="j">큰 그림</b><br>${esc(P.text)}</p><p>${esc(who(P))}</p><button class="go" type="button" data-save="card">결과 카드 저장하기</button><p id="msg" role="status"></p></div><ol class="steps"><li>큰 그림에 글자도 직접 썼나요?</li><li>밑판 레이어를 숨기고 그림 두 장을 내보냈나요?</li><li>결과 카드도 저장해요.</li><li>그림 두 장과 결과 카드를 선생님께 보내요.</li><li>시간이 남으면 칸 그림을 하나 더 그려요.</li></ol></div>`
-];
-function draw(big){
- const a=big?'큰 그림을 그려요':'작은 그림을 그려요';
- const st=[`<b class="j">밑판 저장하기</b>를 눌러요.`,`<b class="j">스케치북</b> 앱을 열고, 저장한 밑판으로 새 그림을 시작해요.`,`밑판 위에 새 레이어를 만들어 <b class="j">스케치, 라인, 채색</b> 순서로 그려요.`,big?`맨 위에 <b class="j">글자 레이어</b>를 만들어요. 밑판의 연한 글자 위에 <b class="j">내 손으로 직접</b> 써요. 책 제목과 지은이도 작게 써요.`:`점선 안에 크게 하나만 그려요.`,`다 하면 <b class="j">밑판과 스케치 레이어를 숨기고</b> 이미지로 내보내요.`];
- const steps=`<ol class="steps">${st.map(x=>`<li><span>${x}</span></li>`).join('')}</ol>`,msg=`<p id="msg" role="status" style="color:var(--blue)"></p>`;
- const talk=a+'. '+(big?'먼저 글자 자리를 정해요. 글자 상자를 끌어서 옮기고, 모서리 동그라미를 끌어서 크기를 바꿔요. ':'')+st.join(' ').replace(/<[^>]+>/g,'');
- if(!big)return title(a,talk)+`<div class="two"><div style="display:grid;gap:14px"><button class="go" type="button" data-save="">밑판 저장하기</button>${msg}<div class="sheet"><img id="prev" alt="스케치북에서 열 밑판 그림"></div></div>${steps}</div>`;
- return title(a,talk)+`<div class="two wide"><div style="display:grid;gap:12px"><p>먼저 <b class="j">글자 자리</b>를 정해요. 글자 상자를 <b class="j">끌어서 옮기고</b>, 모서리 <b class="j">동그라미를 끌어서</b> 크기를 바꿔요.</p><div id="stage" class="sheet"><canvas role="img" aria-label="큰 그림 밑판 미리보기"></canvas><div id="tb" tabindex="0" role="group" aria-label="글자 상자. 화살표로 옮기고 더하기와 빼기로 크기를 바꿔요."><i></i></div></div><div class="pos"><button type="button" data-g="1.12">글자 크게</button><button type="button" data-g=".89">글자 작게</button><button type="button" data-g="0">처음 자리로</button></div><button class="go" type="button" data-save="1">밑판 저장하기</button>${msg}<details id="alt" hidden><summary>저장이 안 됐나요?</summary><p>아래 그림을 길게 눌러 저장해요.</p><img alt="저장할 큰 그림 밑판"></details></div>${steps}</div>`;
-}
-function pick(){
- const s=P.kind==='scene',A=PICKS[P.kind],L=more||(!P.own&&P.text&&!(A.find(x=>x[1]===P.text)||[1])[0])?A:A.filter(x=>x[0]),mine=(tab||(P.own?'own':'ex'))==='own';
- return title(s?'어떤 장면을 그릴까요?':'어떤 말을 그릴까요?','예시에서 하나를 고르거나, 내가 직접 정해요.')+
- `<div class="tabs"><button type="button" data-t="ex" aria-pressed="${!mine}">예시에서 고르기</button><button type="button" data-t="own" aria-pressed="${mine}">내가 직접 정하기</button></div><p class="err" role="alert" style="min-height:0"></p>`+(mine?`<div class="own"><label for="t">${s?'기억나는 장면을 한 문장으로 써요':'마음에 드는 말을 써요'}<textarea id="t" rows="2" maxlength="60" placeholder="${s?'누가 어디에서 무엇을 하고 있나요?':P.kind==='quote'?'책은 ○○이다':'책에서 찾은 말을 그대로 옮겨 써요'}">${P.own?esc(P.text):''}</textarea></label><div class="two" style="gap:12px">${P.kind==='quote'?'':`<label for="b">책 제목<input id="b" maxlength="40" value="${P.own?esc(P.src):''}"></label>`}<label for="w">${P.kind==='quote'?'누가 한 말인가요? (내가 지었으면 내 이름은 비워도 돼요)':'지은이'}<input id="w" maxlength="30" value="${P.own?esc(P.by):''}"></label></div></div>`:`<div class="cards">${L.map(x=>{const i=A.indexOf(x);return `<div class="card"><button type="button" data-i="${i}" aria-pressed="${!P.own&&P.text===x[1]}">${x[1]}<small>${who({src:x[2],by:x[3]})}</small><small>이런 그림 어때요? ${x[4]}</small></button><button class="say" type="button" data-say="${esc(x[1])}">듣기</button></div>`}).join('')}</div>${L===A?'':`<button type="button" data-more>예시 ${A.length-L.length}개 더 보기</button>`}`);
-}
-function render(top){
- if(!P.m)P.step=0;if(P.step>2&&!P.day)P.step=1;if(P.step>3&&!P.kind)P.step=3;if(P.step>5&&!P.text)P.step=5;
- $('#main').innerHTML=V[P.step]();
- $('#mine').textContent=P.m?mon()[1]+' 담당':'독서달력';
- $('#bar').innerHTML=V.map((_,i)=>`<li class="${i<=P.step?'on':''}"></li>`).join('');
- $('#back').style.visibility=P.step?'visible':'hidden';
- $('#next').textContent={0:'이 달로 시작',2:'다 그렸어요',6:'다 그렸어요',7:'새로 시작'}[P.step]||'다음';
- if(P.step===2)show();if(P.step===6)stage();
- if(top){scrollTo(0,0);$('#main').focus({preventScroll:true})}
-}
-const go=n=>{tab='';window.speechSynthesis&&speechSynthesis.cancel();P.step=n;if(n>0&&P.m)send();else keep();render(true)};
-const ask=(h,btns)=>{const d=$('#dlg');d.innerHTML=`<div class="in">${h}<div class="pos">${btns.map((b,i)=>`<button type="button" data-a="${i}" class="${i?'':'go'}">${b[0]}</button>`).join('')}</div></div>`;d.showModal();d.onclick=e=>{const b=e.target.closest('[data-a]');if(b){d.close();btns[b.dataset.a][1]&&btns[b.dataset.a][1]()}}};
-const press=(q,el)=>document.querySelectorAll(q).forEach(b=>b.setAttribute('aria-pressed',b===el));
-$('#main').addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if('say' in d)return say(d.say);
- if(d.m){const set=p=>{P=p;keep();render()};const old=taken[d.m];
-  if(d.m===P.m)return;
-  if(old)return ask(`<h2>이 달은 벌써 시작했어요</h2><p>내가 하던 것이면 이어서 할 수 있어요.</p>`,[['내가 하던 거예요',()=>{P=Object.assign(NEW(),old);keep();render(true)}],['다른 달 고르기']]);
-  if(P.m&&P.day)return ask(`<h2>${MONTHS.find(x=>x[0]===d.m)[1]}로 바꿀까요?</h2><p>지금까지 고른 것이 지워져요.</p>`,[['그대로 둘래요'],['바꿀래요',()=>set(Object.assign(NEW(),{m:d.m}))]]);
-  return set(Object.assign(NEW(),{m:d.m}))}
- if(d.d){const x=mon()[3].find(y=>y[0]===d.d);P.day=x[0];P.dayName=x[1];keep();press('[data-d]',b);fail('')}
- if(d.k){if(P.kind!==d.k){Object.assign(P,{kind:d.k,own:false,text:'',src:'',by:'',idea:''});more=false}keep();press('[data-k]',b);fail('')}
- if(d.i){const x=PICKS[P.kind][d.i];Object.assign(P,{own:false,text:x[1],src:x[2],by:x[3],idea:x[4]});keep();press('[data-i]',b);fail('')}
- if(d.t){tab=d.t;render();if(tab==='own')$('#t').focus()}
- if('more' in d){more=true;const y=scrollY;render();scrollTo(0,y)}
- if(d.g){if(+d.g)grow(+d.g);else{setBox(NEW().box);keep()}fresh()}
- if('save' in d)save(d.save==='card'?'card':!!d.save);
-});
-$('#main').addEventListener('input',()=>{if(!$('#t'))return;const t=$('#t').value.trim(),v=q=>($(q)?$(q).value.trim():'');
- Object.assign(P,{own:true,text:t,src:v('#b'),by:v('#w'),idea:''});keep();fail('')});
-$('#back').onclick=()=>go(P.step-1);
-$('#next').onclick=()=>{const s=P.step;
- if(s===0&&!P.m)return fail('맡은 달을 눌러요.');
- if(s===1&&!P.day)return fail('그릴 날을 하나 눌러요.');
- if(s===3&&!P.kind)return fail('세 가지 중에서 하나를 눌러요.');
- if(s===5){if($('#t')&&!(P.own&&P.text))return fail('내가 정한 말이나 장면을 써요.');if(!P.text)return fail('예시에서 하나를 눌러요.');if(P.own&&P.kind!=='quote'&&!P.src)return fail('책 제목도 써요.')}
- if(s===7)return ask('<h2>처음부터 다시 할까요?</h2><p>이 태블릿에서 고른 것이 지워져요.</p>',[['아니요'],['새로 시작',()=>{P=NEW();keep();load();render(true)}]]);
- go(s+1)};
-$('#help').onclick=()=>ask(`<h2>그리기 도움말</h2><ol class="steps"><li><span><b class="j">레이어</b>는 투명한 종이예요. 겹쳐 두면 따로따로 고칠 수 있어요.</span></li><li><span>위에서부터 <b class="j">글자, 라인, 채색, 스케치, 밑판</b> 순서로 놓아요.</span></li><li><span><b class="j">펜</b>은 스케치할 때 연필, 라인을 그릴 때 잉크펜을 골라요.</span></li><li><span><b class="j">두께</b>는 라인보다 채색할 때 더 굵게 해요.</span></li><li><span><b class="j">글자</b>는 밑판의 연한 글자 위에 천천히 또박또박 써요. 똑같지 않고 내 글씨여도 좋아요.</span></li><li><span>틀리면 <b class="j">되돌리기</b> 화살표를 눌러요.</span></li><li><span>다 그리면 밑판과 스케치 레이어를 숨기고 <b class="j">이미지로 내보내요</b>.</span></li></ol>`,[['알겠어요']]);
-function load(){if(API)api().then(r=>{taken=r||{};if(P.step===0)render()},()=>{})}
-addEventListener('resize',()=>{if(P.step===6)place()});
-render();load();
+let last=null;
+function draw(){const h=location.hash.slice(1),[a,b]=h.split('-'),r=a==='small'?(find(b)?V.smallOne(b):V.small()):PICKS[a]?(PICKS[a][b]?V.bigOne(a,+b):V.big(a)):V.home(),home=r[1].startsWith('<div class="grid home"');
+ $('t').textContent=r[0];$('m').innerHTML=r[1];$('back').hidden=home;document.body.classList.toggle('first',home);fill();
+ if(h!==last){const st=history.state;scrollTo(0,st&&st.y||0);$('m').focus({preventScroll:true});last=h}}
+addEventListener('scroll',()=>{try{history.replaceState({y:Math.round(scrollY)},'')}catch(e){}},{passive:true});
+$('m').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go)return go(d.go);
+ if(d.pick){S.small=S.small.includes(d.pick)?S.small.filter(x=>x!==d.pick):[...S.small,d.pick];keep();draw()}
+ if(d.big){S.big=S.big===d.big?'':d.big;keep();draw()}});
+$('back').onclick=()=>go('home');
+addEventListener('hashchange',draw);history.scrollRestoration='manual';draw();
 }
 </script>
 </body>
